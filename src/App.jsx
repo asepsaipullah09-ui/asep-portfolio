@@ -26,7 +26,7 @@ function App() {
         </div>
 
         <a
-          href="mailto:asepsaepullah09@gmail.com"
+          href="#contact"
           className="border border-[#f4d629] px-4 py-3 text-xs font-bold tracking-wider text-[#f4d629] transition-all hover:bg-[#f4d629] hover:text-black"
         >
           LET'S TALK ↗
@@ -659,6 +659,142 @@ function App() {
 
         </div>
       </section>
+
+      {/* CONTACT SECTION */}
+      <section
+        id="contact"
+        className="border-t border-white/10 bg-[#171717] px-6 py-24 lg:px-12 lg:py-32"
+      >
+        <div className="mx-auto max-w-7xl">
+
+          {/* SECTION HEADER */}
+          <p className="mb-10 text-xs font-bold tracking-[0.3em] text-[#f4d629]">
+            04 — GET IN TOUCH
+          </p>
+
+          <div className="grid gap-16 lg:grid-cols-2">
+
+            {/* LEFT CONTENT */}
+            <div>
+              <h2 className="text-6xl font-black leading-[0.9] tracking-tighter sm:text-8xl">
+                LET'S
+                <br />
+                BUILD
+                <br />
+                <span className="text-[#f4d629]">
+                  SOMETHING.
+                </span>
+              </h2>
+
+              <p className="mt-10 max-w-lg text-lg leading-relaxed text-[#aaaaaa]">
+                Have an idea, project, or opportunity?
+                I'm always interested in learning,
+                collaborating, and building meaningful
+                digital experiences.
+              </p>
+
+              <a
+                href="https://github.com/asepsaipullah09-ui"
+                target="_blank"
+                rel="noreferrer"
+                className="mt-10 inline-flex items-center gap-4 bg-[#f4d629] px-8 py-5 text-sm font-black text-black transition-all hover:-translate-y-1 hover:bg-white"
+              >
+                LET'S CONNECT
+                <span className="text-xl">↗</span>
+              </a>
+            </div>
+
+            {/* RIGHT CONTENT */}
+            <div className="flex flex-col justify-center">
+
+              <div className="border-y border-white/10 py-8">
+
+                <p className="mb-8 text-xs font-bold tracking-[0.3em] text-[#777777]">
+                  FIND ME ONLINE
+                </p>
+
+                {/* GITHUB */}
+                <a
+                  href="https://github.com/asepsaipullah09-ui"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="group flex items-center justify-between border-b border-white/10 py-7"
+                >
+                  <div>
+                    <p className="text-xl font-black text-white transition-colors group-hover:text-[#f4d629]">
+                      GITHUB
+                    </p>
+                    <p className="mt-2 text-sm text-[#888888]">
+                      github.com/asepsaipullah09-ui
+                    </p>
+                  </div>
+                  <span className="text-2xl text-[#f4d629] transition-transform group-hover:-translate-y-1 group-hover:translate-x-1">
+                    ↗
+                  </span>
+                </a>
+
+                {/* EMAIL */}
+                <div className="flex items-center justify-between py-7">
+                  <div>
+                    <p className="text-xl font-black text-white">
+                      EMAIL
+                    </p>
+                    <p className="mt-2 text-sm text-[#888888]">
+                      asep.saipullah09@gmail.com
+                    </p>
+                  </div>
+                  <span className="text-2xl text-[#f4d629]">
+                    ↗
+                  </span>
+                </div>
+
+              </div>
+
+              <div className="mt-10">
+                <p className="text-xs font-bold tracking-[0.3em] text-[#f4d629]">
+                  CURRENTLY FOCUSED ON
+                </p>
+
+                <p className="mt-5 text-2xl font-black leading-relaxed text-white">
+                  WEB DEVELOPMENT.
+                  <br />
+                  MACHINE LEARNING.
+                  <br />
+                  <span className="text-[#777777]">
+                    CONTINUOUS LEARNING.
+                  </span>
+                </p>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* FOOTER */}
+      <footer className="border-t border-white/10 bg-[#111111] px-6 py-8 lg:px-12">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-5 sm:flex-row">
+
+          <a
+            href="#"
+            className="text-2xl font-black tracking-tighter text-white"
+          >
+            A<span className="text-[#f4d629]">.</span>S
+          </a>
+
+          <p className="text-center text-xs text-[#777777]">
+            DESIGNED & BUILT BY ASEP © 2026
+          </p>
+
+          <a
+            href="#"
+            className="text-xs font-bold tracking-widest text-[#f4d629] transition-colors hover:text-white"
+          >
+            BACK TO TOP ↑
+          </a>
+
+        </div>
+      </footer>
 
     </main>
   )
