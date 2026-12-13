@@ -1,121 +1,126 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
 
 function App() {
-  const [count, setCount] = useState(0)
-
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
+    <main className="min-h-screen bg-[#111111] text-[#f5f2e8]">
+
+      {/* NAVBAR */}
+      <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-7 lg:px-12">
+
+        <a href="#" className="text-3xl font-black tracking-tighter">
+          A<span className="text-[#f4d629]">.</span>S
+        </a>
+
+        <div className="hidden items-center gap-8 text-xs font-semibold tracking-widest sm:flex">
+          <a href="#about" className="transition-colors hover:text-[#f4d629]">
+            ABOUT
+          </a>
+          <a href="#work" className="transition-colors hover:text-[#f4d629]">
+            WORK
+          </a>
+          <a href="#contact" className="transition-colors hover:text-[#f4d629]">
+            CONTACT
+          </a>
         </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
+
+        <a
+          href="mailto:asepsaepullah09@gmail.com"
+          className="border border-[#f4d629] px-4 py-3 text-xs font-bold tracking-wider text-[#f4d629] transition-all hover:bg-[#f4d629] hover:text-black"
         >
-          Count is {count}
-        </button>
+          LET'S TALK ↗
+        </a>
+
+      </nav>
+
+      {/* HERO SECTION */}
+      <section className="mx-auto grid max-w-7xl items-center gap-12 px-6 pb-20 pt-16 lg:grid-cols-2 lg:px-12 lg:py-24">
+
+        {/* LEFT CONTENT */}
+        <div>
+
+          <p className="mb-8 text-xs font-bold tracking-[0.3em] text-[#f4d629]">
+            INFORMATICS STUDENT / DEVELOPER
+          </p>
+
+          <h1 className="text-7xl font-black leading-[0.85] tracking-[-0.07em] sm:text-8xl lg:text-[110px]">
+            HELLO,
+            <br />
+            I'M
+            <br />
+            <span className="text-[#f4d629]">ASEP.</span>
+          </h1>
+
+          <p className="mt-10 max-w-lg text-lg leading-relaxed text-[#aaaaaa]">
+            I build digital experiences and explore
+            the intersection of Web Development,
+            Machine Learning, and Technology.
+          </p>
+
+          <div className="mt-10 flex flex-wrap items-center gap-5">
+
+            <a
+              href="#work"
+              className="bg-[#f4d629] px-7 py-4 text-sm font-black text-black transition-transform hover:-translate-y-1"
+            >
+              EXPLORE MY WORK ↗
+            </a>
+
+            <a
+              href="#about"
+              className="text-xs font-bold tracking-widest text-white hover:text-[#f4d629]"
+            >
+              MORE ABOUT ME ↓
+            </a>
+
+          </div>
+
+        </div>
+
+        {/* RIGHT VISUAL */}
+        <div className="relative">
+
+          <div className="flex min-h-[420px] flex-col justify-between bg-[#f4d629] p-8 text-black sm:min-h-[500px] sm:p-12">
+
+            <div className="flex items-start justify-between">
+              <span className="text-xs font-black tracking-widest">
+                PERSONAL PORTFOLIO
+              </span>
+
+              <span className="text-xs font-bold">
+                2026 ©
+              </span>
+            </div>
+
+            <div>
+              <p className="text-sm font-bold tracking-[0.3em]">
+                MY PHILOSOPHY
+              </p>
+
+              <h2 className="mt-5 text-5xl font-black leading-[0.9] tracking-tighter sm:text-7xl">
+                LEARN.
+                <br />
+                BUILD.
+                <br />
+                INNOVATE.
+              </h2>
+            </div>
+
+            <div className="flex items-end justify-between border-t border-black/30 pt-5">
+              <p className="text-xs font-bold tracking-widest">
+                ASPIRING DEVELOPER
+              </p>
+
+              <span className="text-4xl font-black">A.</span>
+            </div>
+
+          </div>
+
+          <div className="absolute -bottom-4 -right-3 -z-10 h-full w-full border border-[#f4d629]" />
+
+        </div>
+
       </section>
 
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
+    </main>
   )
 }
 
