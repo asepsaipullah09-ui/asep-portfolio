@@ -526,6 +526,15 @@ function App() {
                   VIEW LIVE APPLICATION ↗
                 </a>
 
+                <a
+                  href="https://github.com/asepsaipullah09-ui/pos-warung-bizpoint"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="mt-4 block text-xs font-bold tracking-widest text-white hover:text-[#f4d629]"
+                >
+                  VIEW SOURCE CODE ↗
+                </a>
+
               </div>
             </article>
 
@@ -563,7 +572,13 @@ function App() {
                 </p>
 
                 <div className="mt-6 flex flex-wrap gap-2">
-                  {["React", "Supabase", "JavaScript", "Tailwind CSS"].map((tech) => (
+                  {[
+                    "Next.js",
+                    "React",
+                    "Supabase",
+                    "Tailwind CSS",
+                    "TypeScript"
+                  ].map((tech) => (
                     <span
                       key={tech}
                       className="border border-white/10 px-3 py-2 text-[10px] font-bold text-[#cccccc]"
