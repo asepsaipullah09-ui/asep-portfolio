@@ -529,17 +529,17 @@ function App() {
                 </div>
 
                 <h3 className="text-xl font-black text-white">
-                  Smart Soil Monitoring
+                  Smart Agriculture IoT Dashboard
                 </h3>
 
                 <p className="mt-4 text-sm leading-relaxed text-[#999999]">
-                  An IoT-based monitoring system designed
-                  to observe soil pH, moisture, and
-                  temperature using ESP32 and sensor data.
+                  An ESP32-based IoT dashboard for monitoring soil
+                  pH, moisture, temperature, and automated pump
+                  and fertilizer status through real-time data.
                 </p>
 
                 <div className="mt-6 flex flex-wrap gap-2">
-                  {["ESP32", "Wokwi", "ThingSpeak"].map((tech) => (
+                  {["ESP32", "ThingSpeak", "Chart.js", "Wokwi"].map((tech) => (
                     <span
                       key={tech}
                       className="border border-white/10 px-3 py-2 text-[10px] font-bold text-[#cccccc]"
@@ -550,7 +550,7 @@ function App() {
                 </div>
 
                 <a
-                  href="https://github.com/asepsaipullah09-ui"
+                  href="https://github.com/asepsaipullah09-ui/dashboard-iot"
                   target="_blank"
                   rel="noreferrer"
                   className="mt-8 block border-t border-white/10 pt-5 text-xs font-bold tracking-widest text-[#f4d629] transition-colors hover:text-white"
@@ -577,13 +577,13 @@ function App() {
 
                 <div>
                   <p className="text-sm font-bold tracking-widest">
-                    FINANCIAL MANAGEMENT
+                    MODERN FRONTEND
                   </p>
 
                   <h3 className="mt-3 text-4xl font-black leading-none tracking-tighter">
-                    FINANCE
+                    REACT
                     <br />
-                    TRACKER.
+                    LANDING PAGE.
                   </h3>
                 </div>
 
@@ -605,17 +605,17 @@ function App() {
                 </div>
 
                 <h3 className="text-xl font-black text-white">
-                  Finance Tracker
+                  React Landing Page
                 </h3>
 
                 <p className="mt-4 text-sm leading-relaxed text-[#999999]">
-                  A personal finance web application
-                  project focused on recording and
-                  managing financial activities.
+                  A modern landing page built with React,
+                  featuring reusable components, responsive
+                  layouts, and clean frontend architecture.
                 </p>
 
                 <div className="mt-6 flex flex-wrap gap-2">
-                  {["Next.js", "Tailwind CSS", "Firebase (planned)"].map((tech) => (
+                  {["React", "Vite", "JavaScript", "CSS"].map((tech) => (
                     <span
                       key={tech}
                       className="border border-white/10 px-3 py-2 text-[10px] font-bold text-[#cccccc]"
@@ -626,12 +626,21 @@ function App() {
                 </div>
 
                 <a
-                  href="https://github.com/asepsaipullah09-ui"
+                  href="https://github.com/asepsaipullah09-ui/react-landing-page"
                   target="_blank"
                   rel="noreferrer"
                   className="mt-8 block border-t border-white/10 pt-5 text-xs font-bold tracking-widest text-[#f4d629] transition-colors hover:text-white"
                 >
                   EXPLORE GITHUB ↗
+                </a>
+
+                <a
+                  href="https://react-landing-page-gold-one.vercel.app/"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="mt-4 block text-xs font-bold tracking-widest text-white transition-colors hover:text-[#f4d629]"
+                >
+                  VIEW LIVE DEMO ↗
                 </a>
 
               </div>
@@ -653,13 +662,13 @@ function App() {
 
                 <div>
                   <p className="text-sm font-bold tracking-widest">
-                    LEARNING IN PUBLIC
+                    FRONTEND PRACTICE
                   </p>
 
                   <h3 className="mt-3 text-4xl font-black leading-none tracking-tighter">
-                    MACHINE
+                    TO-DO
                     <br />
-                    LEARNING.
+                    APP.
                   </h3>
                 </div>
 
@@ -681,17 +690,17 @@ function App() {
                 </div>
 
                 <h3 className="text-xl font-black text-white">
-                  Machine Learning Journey
+                  Interactive To-Do App
                 </h3>
 
                 <p className="mt-4 text-sm leading-relaxed text-[#999999]">
-                  A learning repository documenting
-                  my progress in Python, programming
-                  fundamentals, and Machine Learning.
+                  An interactive task management application
+                  built to practice JavaScript fundamentals
+                  and frontend development.
                 </p>
 
                 <div className="mt-6 flex flex-wrap gap-2">
-                  {["Python", "Jupyter Notebook", "GitHub"].map((tech) => (
+                  {["HTML", "CSS", "JavaScript"].map((tech) => (
                     <span
                       key={tech}
                       className="border border-white/10 px-3 py-2 text-[10px] font-bold text-[#cccccc]"
@@ -702,7 +711,7 @@ function App() {
                 </div>
 
                 <a
-                  href="https://github.com/asepsaipullah09-ui"
+                  href="https://github.com/asepsaipullah09-ui/todo-app"
                   target="_blank"
                   rel="noreferrer"
                   className="mt-8 block border-t border-white/10 pt-5 text-xs font-bold tracking-widest text-[#f4d629] transition-colors hover:text-white"
