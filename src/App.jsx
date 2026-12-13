@@ -120,6 +120,116 @@ function App() {
 
       </section>
 
+      {/* ABOUT SECTION */}
+      <section
+        id="about"
+        className="border-t border-white/10 bg-[#171717] px-6 py-24 lg:px-12 lg:py-32"
+      >
+        <div className="mx-auto max-w-7xl">
+
+          {/* SECTION LABEL */}
+          <div className="mb-16 flex items-center gap-4">
+            <span className="h-px w-12 bg-[#f4d629]" />
+            <p className="text-xs font-bold tracking-[0.3em] text-[#f4d629]">
+              01 — GET TO KNOW ME
+            </p>
+          </div>
+
+          <div className="grid gap-16 lg:grid-cols-2">
+
+            {/* LEFT CONTENT */}
+            <div>
+              <h2 className="text-5xl font-black leading-[0.9] tracking-tighter sm:text-7xl">
+                MORE THAN
+                <br />
+                JUST A
+                <br />
+                <span className="text-[#f4d629]">
+                  DEVELOPER.
+                </span>
+              </h2>
+
+              <p className="mt-8 max-w-md text-lg leading-relaxed text-[#aaaaaa]">
+                Curious mind. Continuous learner.
+                Always looking for something new to build.
+              </p>
+            </div>
+
+            {/* RIGHT CONTENT */}
+            <div className="flex flex-col justify-center">
+
+              <p className="text-xl leading-relaxed text-[#eeeeee]">
+                I'm Asep, an Informatics student with
+                a strong interest in technology and
+                software development.
+              </p>
+
+              <p className="mt-6 leading-relaxed text-[#999999]">
+                My journey focuses on learning Web Development
+                while exploring Machine Learning and Internet
+                of Things. I enjoy turning ideas into practical
+                projects, experimenting with new technologies,
+                and improving my skills through hands-on experience.
+              </p>
+
+              <div className="mt-10 grid grid-cols-2 gap-6 border-t border-white/10 pt-8">
+
+                <div>
+                  <p className="text-3xl font-black text-[#f4d629]">
+                    01.
+                  </p>
+                  <h3 className="mt-2 font-bold text-white">
+                    WEB DEVELOPMENT
+                  </h3>
+                  <p className="mt-2 text-sm text-[#999999]">
+                    Building digital experiences.
+                  </p>
+                </div>
+
+                <div>
+                  <p className="text-3xl font-black text-[#f4d629]">
+                    02.
+                  </p>
+                  <h3 className="mt-2 font-bold text-white">
+                    MACHINE LEARNING
+                  </h3>
+                  <p className="mt-2 text-sm text-[#999999]">
+                    Exploring intelligent technology.
+                  </p>
+                </div>
+
+                <div>
+                  <p className="text-3xl font-black text-[#f4d629]">
+                    03.
+                  </p>
+                  <h3 className="mt-2 font-bold text-white">
+                    INTERNET OF THINGS
+                  </h3>
+                  <p className="mt-2 text-sm text-[#999999]">
+                    Connecting software and hardware.
+                  </p>
+                </div>
+
+                <div>
+                  <p className="text-3xl font-black text-[#f4d629]">
+                    04.
+                  </p>
+                  <h3 className="mt-2 font-bold text-white">
+                    CONTINUOUS LEARNING
+                  </h3>
+                  <p className="mt-2 text-sm text-[#999999]">
+                    Growing through experimentation.
+                  </p>
+                </div>
+
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </section>
+
     </main>
   )
 }
