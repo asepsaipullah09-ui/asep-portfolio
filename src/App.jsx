@@ -1,15 +1,50 @@
 
+import { useEffect } from 'react'
+
 function App() {
+  useEffect(() => {
+    const elements = document.querySelectorAll('.reveal-on-scroll')
+
+    document.documentElement.classList.add('js-motion')
+
+    if (!('IntersectionObserver' in window)) {
+      elements.forEach((element) => {
+        element.classList.add('is-visible')
+      })
+      return
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible')
+            observer.unobserve(entry.target)
+          }
+        })
+      },
+      {
+        threshold: 0.12,
+      }
+    )
+
+    elements.forEach((element) => observer.observe(element))
+
+    return () => observer.disconnect()
+  }, [])
+
   return (
     <main className="min-h-screen bg-[#111111] text-[#f5f2e8]">
 
       {/* NAVBAR */}
-      <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-7 lg:px-12">
+      <nav className="animate-fade-down mx-auto flex max-w-7xl items-center justify-between gap-4 px-6 py-7 lg:px-12">
 
+        {/* LOGO */}
         <a href="#" className="text-3xl font-black tracking-tighter">
           A<span className="text-[#f4d629]">.</span>S
         </a>
 
+        {/* DESKTOP NAVIGATION */}
         <div className="hidden items-center gap-8 text-xs font-semibold tracking-widest sm:flex">
           <a href="#about" className="transition-colors hover:text-[#f4d629]">
             ABOUT
@@ -25,9 +60,39 @@ function App() {
           </a>
         </div>
 
+        {/* MOBILE NAVIGATION */}
+        <details className="relative sm:hidden">
+
+          <summary className="cursor-pointer list-none border border-white/20 px-4 py-3 text-xs font-bold tracking-widest text-white">
+            MENU +
+          </summary>
+
+          <div className="absolute right-0 top-full z-50 mt-3 flex min-w-44 flex-col border border-white/10 bg-[#191919] p-3 shadow-xl">
+
+            <a href="#about" className="px-3 py-3 text-xs font-bold text-white hover:text-[#f4d629]">
+              ABOUT
+            </a>
+
+            <a href="#toolkit" className="px-3 py-3 text-xs font-bold text-white hover:text-[#f4d629]">
+              TOOLKIT
+            </a>
+
+            <a href="#work" className="px-3 py-3 text-xs font-bold text-white hover:text-[#f4d629]">
+              WORK
+            </a>
+
+            <a href="#contact" className="px-3 py-3 text-xs font-bold text-white hover:text-[#f4d629]">
+              CONTACT
+            </a>
+
+          </div>
+
+        </details>
+
+        {/* CONTACT BUTTON */}
         <a
           href="#contact"
-          className="border border-[#f4d629] px-4 py-3 text-xs font-bold tracking-wider text-[#f4d629] transition-all hover:bg-[#f4d629] hover:text-black"
+          className="hidden border border-[#f4d629] px-4 py-3 text-xs font-bold tracking-wider text-[#f4d629] transition-all hover:bg-[#f4d629] hover:text-black sm:inline-flex"
         >
           LET'S TALK ↗
         </a>
@@ -35,7 +100,7 @@ function App() {
       </nav>
 
       {/* HERO SECTION */}
-      <section className="mx-auto grid max-w-7xl items-center gap-12 px-6 pb-20 pt-16 lg:grid-cols-2 lg:px-12 lg:py-24">
+      <section className="animate-fade-up mx-auto grid max-w-7xl items-center gap-12 px-6 pb-20 pt-16 lg:grid-cols-2 lg:px-12 lg:py-24">
 
         {/* LEFT CONTENT */}
         <div>
@@ -126,7 +191,7 @@ function App() {
       {/* ABOUT SECTION */}
       <section
         id="about"
-        className="border-t border-white/10 bg-[#171717] px-6 py-24 lg:px-12 lg:py-32"
+        className="reveal-on-scroll border-t border-white/10 bg-[#171717] px-6 py-24 lg:px-12 lg:py-32"
       >
         <div className="mx-auto max-w-7xl">
 
@@ -236,7 +301,7 @@ function App() {
       {/* TOOLKIT SECTION */}
       <section
         id="toolkit"
-        className="border-t border-white/10 bg-[#111111] px-6 py-24 lg:px-12 lg:py-32"
+        className="reveal-on-scroll border-t border-white/10 bg-[#111111] px-6 py-24 lg:px-12 lg:py-32"
       >
         <div className="mx-auto max-w-7xl">
 
@@ -396,7 +461,7 @@ function App() {
       {/* PROJECTS SECTION */}
       <section
         id="work"
-        className="border-t border-white/10 bg-[#111111] px-6 py-24 lg:px-12 lg:py-32"
+        className="reveal-on-scroll border-t border-white/10 bg-[#111111] px-6 py-24 lg:px-12 lg:py-32"
       >
         <div className="mx-auto max-w-7xl">
 
@@ -663,7 +728,7 @@ function App() {
       {/* CONTACT SECTION */}
       <section
         id="contact"
-        className="border-t border-white/10 bg-[#171717] px-6 py-24 lg:px-12 lg:py-32"
+        className="reveal-on-scroll border-t border-white/10 bg-[#171717] px-6 py-24 lg:px-12 lg:py-32"
       >
         <div className="mx-auto max-w-7xl">
 
@@ -734,19 +799,22 @@ function App() {
                 </a>
 
                 {/* EMAIL */}
-                <div className="flex items-center justify-between py-7">
+                <a
+                  href="mailto:asep.saipullah09@gmail.com"
+                  className="group flex items-center justify-between py-7"
+                >
                   <div>
-                    <p className="text-xl font-black text-white">
+                    <p className="text-xl font-black text-white transition-colors group-hover:text-[#f4d629]">
                       EMAIL
                     </p>
                     <p className="mt-2 text-sm text-[#888888]">
                       asep.saipullah09@gmail.com
                     </p>
                   </div>
-                  <span className="text-2xl text-[#f4d629]">
+                  <span className="text-2xl text-[#f4d629] transition-transform group-hover:-translate-y-1 group-hover:translate-x-1">
                     ↗
                   </span>
-                </div>
+                </a>
 
               </div>
 
