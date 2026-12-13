@@ -488,58 +488,155 @@ function App() {
             {/* PROJECT 01 */}
             <article className="group overflow-hidden border border-white/10 bg-[#191919] transition-all duration-300 hover:border-[#f4d629]">
 
-              <div className="flex min-h-64 flex-col justify-between bg-[#f4d629] p-7 text-black transition-transform duration-500 group-hover:scale-[1.02]">
-
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-black tracking-widest">
-                    PROJECT / 001
-                  </span>
-                  <span className="text-xs font-bold">
-                    IOT SYSTEM
-                  </span>
-                </div>
-
-                <div>
-                  <p className="text-sm font-bold tracking-widest">
-                    SMART AGRICULTURE
-                  </p>
-
-                  <h3 className="mt-3 text-4xl font-black leading-none tracking-tighter">
-                    SMART
-                    <br />
-                    SOIL.
-                  </h3>
-                </div>
-
-                <p className="text-xs font-bold">
-                  ESP32 — SOIL MONITORING
-                </p>
-
+              <div className="overflow-hidden bg-[#191919]">
+                <img
+                  src="/images/projects/pos-warung-bizpoint.webp"
+                  alt="POS Warung Bizpoint login interface"
+                  className="aspect-[16/9] w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
               </div>
 
               <div className="p-7">
 
                 <div className="mb-5 flex items-center justify-between">
                   <span className="text-xs font-bold tracking-widest text-[#f4d629]">
-                    01 / IOT
+                    01 / WEB APP
                   </span>
                   <span className="text-[10px] font-bold text-[#999999]">
-                    PROTOTYPE
+                    LIVE APPLICATION
                   </span>
                 </div>
 
                 <h3 className="text-xl font-black text-white">
-                  Smart Agriculture IoT Dashboard
+                  POS Warung Bizpoint
                 </h3>
 
                 <p className="mt-4 text-sm leading-relaxed text-[#999999]">
-                  An ESP32-based IoT dashboard for monitoring soil
-                  pH, moisture, temperature, and automated pump
-                  and fertilizer status through real-time data.
+                  A web-based cashier and foodcourt management
+                  application featuring separate access roles
+                  for cashiers, kitchen staff, and owners.
+                </p>
+
+                <a
+                  href="https://pos-warung-bizpoint.vercel.app/"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="mt-8 block border-t border-white/10 pt-5 text-xs font-bold tracking-widest text-[#f4d629] transition-colors hover:text-white"
+                >
+                  VIEW LIVE APPLICATION ↗
+                </a>
+
+              </div>
+            </article>
+
+            {/* PROJECT 02 */}
+            <article className="group overflow-hidden border border-white/10 bg-[#191919] transition-all duration-300 hover:border-[#f4d629]">
+
+              <div className="overflow-hidden bg-[#191919]">
+                <img
+                  src="/images/projects/warung-digital.webp"
+                  alt="Warung Digital WarungKu management dashboard"
+                  className="aspect-[16/9] w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  loading="lazy"
+                />
+              </div>
+
+              <div className="p-7">
+
+                <div className="mb-5 flex items-center justify-between">
+                  <span className="text-xs font-bold tracking-widest text-[#f4d629]">
+                    02 / WEB
+                  </span>
+                  <span className="text-[10px] font-bold text-[#999999]">
+                    LIVE APPLICATION
+                  </span>
+                </div>
+
+                <h3 className="text-xl font-black text-white">
+                  Warung Digital
+                </h3>
+
+                <p className="mt-4 text-sm leading-relaxed text-[#999999]">
+                  A web-based warung management system featuring
+                  financial dashboards, inventory monitoring,
+                  stock management, and daily business reporting.
                 </p>
 
                 <div className="mt-6 flex flex-wrap gap-2">
-                  {["ESP32", "ThingSpeak", "Chart.js", "Wokwi"].map((tech) => (
+                  {["React", "Supabase", "JavaScript", "Tailwind CSS"].map((tech) => (
+                    <span
+                      key={tech}
+                      className="border border-white/10 px-3 py-2 text-[10px] font-bold text-[#cccccc]"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+
+                <a
+                  href="https://warung-digital-llac.vercel.app/"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="mt-8 block border-t border-white/10 pt-5 text-xs font-bold tracking-widest text-[#f4d629] transition-colors hover:text-white"
+                >
+                  VIEW LIVE APPLICATION ↗
+                </a>
+
+                <a
+                  href="https://github.com/asepsaipullah09-ui/warung-digital"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="mt-4 block text-xs font-bold tracking-widest text-white transition-colors hover:text-[#f4d629]"
+                >
+                  VIEW SOURCE CODE ↗
+                </a>
+
+              </div>
+            </article>
+
+            {/* PROJECT 03 — SOILNEX */}
+            <article className="group overflow-hidden border border-white/10 bg-[#191919] transition-all duration-300 hover:border-[#f4d629]">
+
+              {/* PROJECT IMAGE */}
+              <div className="overflow-hidden bg-[#0a0d11]">
+                <img
+                  src="/images/projects/soilnex-dashboard.webp"
+                  alt="SoilNex Industrial IoT Monitoring Dashboard"
+                  className="aspect-[16/9] w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  loading="lazy"
+                />
+              </div>
+
+              <div className="p-7">
+
+                <div className="mb-5 flex items-center justify-between">
+                  <span className="text-xs font-bold tracking-widest text-[#f4d629]">
+                    03 / INTERNET OF THINGS
+                  </span>
+                  <span className="text-[10px] font-bold text-[#999999]">
+                    IOT PROJECT
+                  </span>
+                </div>
+
+                <h3 className="text-xl font-black text-white">
+                  SoilNex — Smart Soil Monitoring
+                </h3>
+
+                <p className="mt-4 text-sm leading-relaxed text-[#999999]">
+                  An ESP32-based soil monitoring system designed
+                  to observe soil pH, moisture, and temperature.
+                  The dashboard also provides pump control and
+                  fertilizer recommendations based on soil conditions.
+                </p>
+
+                <div className="mt-6 flex flex-wrap gap-2">
+                  {[
+                    "ESP32",
+                    "Wokwi",
+                    "ThingSpeak",
+                    "IoT",
+                    "JavaScript"
+                  ].map((tech) => (
                     <span
                       key={tech}
                       className="border border-white/10 px-3 py-2 text-[10px] font-bold text-[#cccccc]"
@@ -555,168 +652,7 @@ function App() {
                   rel="noreferrer"
                   className="mt-8 block border-t border-white/10 pt-5 text-xs font-bold tracking-widest text-[#f4d629] transition-colors hover:text-white"
                 >
-                  EXPLORE GITHUB ↗
-                </a>
-
-              </div>
-            </article>
-
-            {/* PROJECT 02 */}
-            <article className="group overflow-hidden border border-white/10 bg-[#191919] transition-all duration-300 hover:border-[#f4d629]">
-
-              <div className="flex min-h-64 flex-col justify-between bg-[#e8e4d8] p-7 text-black transition-transform duration-500 group-hover:scale-[1.02]">
-
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-black tracking-widest">
-                    PROJECT / 002
-                  </span>
-                  <span className="text-xs font-bold">
-                    WEB APP
-                  </span>
-                </div>
-
-                <div>
-                  <p className="text-sm font-bold tracking-widest">
-                    MODERN FRONTEND
-                  </p>
-
-                  <h3 className="mt-3 text-4xl font-black leading-none tracking-tighter">
-                    REACT
-                    <br />
-                    LANDING PAGE.
-                  </h3>
-                </div>
-
-                <p className="text-xs font-bold">
-                  PERSONAL FINANCE APPLICATION
-                </p>
-
-              </div>
-
-              <div className="p-7">
-
-                <div className="mb-5 flex items-center justify-between">
-                  <span className="text-xs font-bold tracking-widest text-[#f4d629]">
-                    02 / WEB
-                  </span>
-                  <span className="text-[10px] font-bold text-[#999999]">
-                    IN DEVELOPMENT
-                  </span>
-                </div>
-
-                <h3 className="text-xl font-black text-white">
-                  React Landing Page
-                </h3>
-
-                <p className="mt-4 text-sm leading-relaxed text-[#999999]">
-                  A modern landing page built with React,
-                  featuring reusable components, responsive
-                  layouts, and clean frontend architecture.
-                </p>
-
-                <div className="mt-6 flex flex-wrap gap-2">
-                  {["React", "Vite", "JavaScript", "CSS"].map((tech) => (
-                    <span
-                      key={tech}
-                      className="border border-white/10 px-3 py-2 text-[10px] font-bold text-[#cccccc]"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-
-                <a
-                  href="https://github.com/asepsaipullah09-ui/react-landing-page"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="mt-8 block border-t border-white/10 pt-5 text-xs font-bold tracking-widest text-[#f4d629] transition-colors hover:text-white"
-                >
-                  EXPLORE GITHUB ↗
-                </a>
-
-                <a
-                  href="https://react-landing-page-gold-one.vercel.app/"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="mt-4 block text-xs font-bold tracking-widest text-white transition-colors hover:text-[#f4d629]"
-                >
-                  VIEW LIVE DEMO ↗
-                </a>
-
-              </div>
-            </article>
-
-            {/* PROJECT 03 */}
-            <article className="group overflow-hidden border border-white/10 bg-[#191919] transition-all duration-300 hover:border-[#f4d629] md:col-span-2 xl:col-span-1">
-
-              <div className="flex min-h-64 flex-col justify-between bg-[#d9d4c5] p-7 text-black transition-transform duration-500 group-hover:scale-[1.02]">
-
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-black tracking-widest">
-                    PROJECT / 003
-                  </span>
-                  <span className="text-xs font-bold">
-                    DATA & AI
-                  </span>
-                </div>
-
-                <div>
-                  <p className="text-sm font-bold tracking-widest">
-                    FRONTEND PRACTICE
-                  </p>
-
-                  <h3 className="mt-3 text-4xl font-black leading-none tracking-tighter">
-                    TO-DO
-                    <br />
-                    APP.
-                  </h3>
-                </div>
-
-                <p className="text-xs font-bold">
-                  MY LEARNING JOURNEY
-                </p>
-
-              </div>
-
-              <div className="p-7">
-
-                <div className="mb-5 flex items-center justify-between">
-                  <span className="text-xs font-bold tracking-widest text-[#f4d629]">
-                    03 / AI
-                  </span>
-                  <span className="text-[10px] font-bold text-[#999999]">
-                    LEARNING JOURNEY
-                  </span>
-                </div>
-
-                <h3 className="text-xl font-black text-white">
-                  Interactive To-Do App
-                </h3>
-
-                <p className="mt-4 text-sm leading-relaxed text-[#999999]">
-                  An interactive task management application
-                  built to practice JavaScript fundamentals
-                  and frontend development.
-                </p>
-
-                <div className="mt-6 flex flex-wrap gap-2">
-                  {["HTML", "CSS", "JavaScript"].map((tech) => (
-                    <span
-                      key={tech}
-                      className="border border-white/10 px-3 py-2 text-[10px] font-bold text-[#cccccc]"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-
-                <a
-                  href="https://github.com/asepsaipullah09-ui/todo-app"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="mt-8 block border-t border-white/10 pt-5 text-xs font-bold tracking-widest text-[#f4d629] transition-colors hover:text-white"
-                >
-                  EXPLORE GITHUB ↗
+                  VIEW SOURCE CODE ↗
                 </a>
 
               </div>
