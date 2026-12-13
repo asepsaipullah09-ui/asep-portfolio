@@ -393,6 +393,273 @@ function App() {
         </div>
       </section>
 
+      {/* PROJECTS SECTION */}
+      <section
+        id="work"
+        className="border-t border-white/10 bg-[#111111] px-6 py-24 lg:px-12 lg:py-32"
+      >
+        <div className="mx-auto max-w-7xl">
+
+          {/* SECTION HEADER */}
+          <div className="mb-16">
+            <p className="mb-8 text-xs font-bold tracking-[0.3em] text-[#f4d629]">
+              03 — SELECTED WORKS
+            </p>
+
+            <h2 className="text-5xl font-black tracking-tighter sm:text-7xl">
+              SELECTED <span className="text-[#f4d629]">PROJECTS.</span>
+            </h2>
+
+            <p className="mt-6 max-w-xl leading-relaxed text-[#999999]">
+              A collection of projects, experiments, and
+              ideas I've been working on throughout my
+              development journey.
+            </p>
+          </div>
+
+          {/* PROJECT GRID */}
+          <div className="grid gap-8 md:grid-cols-2 xl:grid-cols-3">
+
+            {/* PROJECT 01 */}
+            <article className="group overflow-hidden border border-white/10 bg-[#191919] transition-all duration-300 hover:border-[#f4d629]">
+
+              <div className="flex min-h-64 flex-col justify-between bg-[#f4d629] p-7 text-black transition-transform duration-500 group-hover:scale-[1.02]">
+
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-black tracking-widest">
+                    PROJECT / 001
+                  </span>
+                  <span className="text-xs font-bold">
+                    IOT SYSTEM
+                  </span>
+                </div>
+
+                <div>
+                  <p className="text-sm font-bold tracking-widest">
+                    SMART AGRICULTURE
+                  </p>
+
+                  <h3 className="mt-3 text-4xl font-black leading-none tracking-tighter">
+                    SMART
+                    <br />
+                    SOIL.
+                  </h3>
+                </div>
+
+                <p className="text-xs font-bold">
+                  ESP32 — SOIL MONITORING
+                </p>
+
+              </div>
+
+              <div className="p-7">
+
+                <div className="mb-5 flex items-center justify-between">
+                  <span className="text-xs font-bold tracking-widest text-[#f4d629]">
+                    01 / IOT
+                  </span>
+                  <span className="text-[10px] font-bold text-[#999999]">
+                    PROTOTYPE
+                  </span>
+                </div>
+
+                <h3 className="text-xl font-black text-white">
+                  Smart Soil Monitoring
+                </h3>
+
+                <p className="mt-4 text-sm leading-relaxed text-[#999999]">
+                  An IoT-based monitoring system designed
+                  to observe soil pH, moisture, and
+                  temperature using ESP32 and sensor data.
+                </p>
+
+                <div className="mt-6 flex flex-wrap gap-2">
+                  {["ESP32", "Wokwi", "ThingSpeak"].map((tech) => (
+                    <span
+                      key={tech}
+                      className="border border-white/10 px-3 py-2 text-[10px] font-bold text-[#cccccc]"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+
+                <a
+                  href="https://github.com/asepsaipullah09-ui"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="mt-8 block border-t border-white/10 pt-5 text-xs font-bold tracking-widest text-[#f4d629] transition-colors hover:text-white"
+                >
+                  EXPLORE GITHUB ↗
+                </a>
+
+              </div>
+            </article>
+
+            {/* PROJECT 02 */}
+            <article className="group overflow-hidden border border-white/10 bg-[#191919] transition-all duration-300 hover:border-[#f4d629]">
+
+              <div className="flex min-h-64 flex-col justify-between bg-[#e8e4d8] p-7 text-black transition-transform duration-500 group-hover:scale-[1.02]">
+
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-black tracking-widest">
+                    PROJECT / 002
+                  </span>
+                  <span className="text-xs font-bold">
+                    WEB APP
+                  </span>
+                </div>
+
+                <div>
+                  <p className="text-sm font-bold tracking-widest">
+                    FINANCIAL MANAGEMENT
+                  </p>
+
+                  <h3 className="mt-3 text-4xl font-black leading-none tracking-tighter">
+                    FINANCE
+                    <br />
+                    TRACKER.
+                  </h3>
+                </div>
+
+                <p className="text-xs font-bold">
+                  PERSONAL FINANCE APPLICATION
+                </p>
+
+              </div>
+
+              <div className="p-7">
+
+                <div className="mb-5 flex items-center justify-between">
+                  <span className="text-xs font-bold tracking-widest text-[#f4d629]">
+                    02 / WEB
+                  </span>
+                  <span className="text-[10px] font-bold text-[#999999]">
+                    IN DEVELOPMENT
+                  </span>
+                </div>
+
+                <h3 className="text-xl font-black text-white">
+                  Finance Tracker
+                </h3>
+
+                <p className="mt-4 text-sm leading-relaxed text-[#999999]">
+                  A personal finance web application
+                  project focused on recording and
+                  managing financial activities.
+                </p>
+
+                <div className="mt-6 flex flex-wrap gap-2">
+                  {["Next.js", "Tailwind CSS", "Firebase (planned)"].map((tech) => (
+                    <span
+                      key={tech}
+                      className="border border-white/10 px-3 py-2 text-[10px] font-bold text-[#cccccc]"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+
+                <a
+                  href="https://github.com/asepsaipullah09-ui"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="mt-8 block border-t border-white/10 pt-5 text-xs font-bold tracking-widest text-[#f4d629] transition-colors hover:text-white"
+                >
+                  EXPLORE GITHUB ↗
+                </a>
+
+              </div>
+            </article>
+
+            {/* PROJECT 03 */}
+            <article className="group overflow-hidden border border-white/10 bg-[#191919] transition-all duration-300 hover:border-[#f4d629] md:col-span-2 xl:col-span-1">
+
+              <div className="flex min-h-64 flex-col justify-between bg-[#d9d4c5] p-7 text-black transition-transform duration-500 group-hover:scale-[1.02]">
+
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-black tracking-widest">
+                    PROJECT / 003
+                  </span>
+                  <span className="text-xs font-bold">
+                    DATA & AI
+                  </span>
+                </div>
+
+                <div>
+                  <p className="text-sm font-bold tracking-widest">
+                    LEARNING IN PUBLIC
+                  </p>
+
+                  <h3 className="mt-3 text-4xl font-black leading-none tracking-tighter">
+                    MACHINE
+                    <br />
+                    LEARNING.
+                  </h3>
+                </div>
+
+                <p className="text-xs font-bold">
+                  MY LEARNING JOURNEY
+                </p>
+
+              </div>
+
+              <div className="p-7">
+
+                <div className="mb-5 flex items-center justify-between">
+                  <span className="text-xs font-bold tracking-widest text-[#f4d629]">
+                    03 / AI
+                  </span>
+                  <span className="text-[10px] font-bold text-[#999999]">
+                    LEARNING JOURNEY
+                  </span>
+                </div>
+
+                <h3 className="text-xl font-black text-white">
+                  Machine Learning Journey
+                </h3>
+
+                <p className="mt-4 text-sm leading-relaxed text-[#999999]">
+                  A learning repository documenting
+                  my progress in Python, programming
+                  fundamentals, and Machine Learning.
+                </p>
+
+                <div className="mt-6 flex flex-wrap gap-2">
+                  {["Python", "Jupyter Notebook", "GitHub"].map((tech) => (
+                    <span
+                      key={tech}
+                      className="border border-white/10 px-3 py-2 text-[10px] font-bold text-[#cccccc]"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+
+                <a
+                  href="https://github.com/asepsaipullah09-ui"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="mt-8 block border-t border-white/10 pt-5 text-xs font-bold tracking-widest text-[#f4d629] transition-colors hover:text-white"
+                >
+                  EXPLORE GITHUB ↗
+                </a>
+
+              </div>
+            </article>
+
+          </div>
+
+          {/* BOTTOM TEXT */}
+          <div className="mt-16 border-t border-white/10 pt-8">
+            <p className="text-sm text-[#777777]">
+              MORE IDEAS. MORE EXPERIMENTS. MORE TO BUILD.
+            </p>
+          </div>
+
+        </div>
+      </section>
+
     </main>
   )
 }
