@@ -488,11 +488,11 @@ function App() {
             {/* PROJECT 01 */}
             <article className="group overflow-hidden border border-white/10 bg-[#191919] transition-all duration-300 hover:border-[#f4d629] md:col-span-2 md:grid md:grid-cols-[1.2fr_0.8fr]">
 
-              <div className="h-full min-h-[300px] overflow-hidden bg-[#191919]">
+              <div className="h-auto overflow-hidden bg-[#191919] md:h-full md:min-h-[300px]">
                 <img
                   src="/images/projects/pos-warung-bizpoint.webp"
                   alt="POS Warung Bizpoint application"
-                  className="h-full min-h-[300px] w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  className="aspect-[16/9] h-auto w-full object-cover transition-transform duration-500 group-hover:scale-105 md:h-full md:min-h-[300px]"
                 />
               </div>
 
