@@ -118,9 +118,9 @@ function App() {
           </h1>
 
           <p className="mt-10 max-w-lg text-lg leading-relaxed text-[#aaaaaa]">
-            I build digital experiences and explore
-            the intersection of Web Development,
-            Machine Learning, and Technology.
+            I'm an Informatics student learning to build
+            useful digital experiences while exploring
+            Web Development, Machine Learning, and IoT.
           </p>
 
           <div className="mt-10 flex flex-wrap items-center gap-5">
@@ -143,46 +143,46 @@ function App() {
 
         </div>
 
-        {/* RIGHT VISUAL */}
-        <div className="relative">
+        {/* RIGHT VISUAL — PROFESSIONAL PORTRAIT */}
+        <div className="relative mx-auto w-full max-w-[470px]">
 
-          <div className="flex min-h-[420px] flex-col justify-between bg-[#f4d629] p-8 text-black sm:min-h-[500px] sm:p-12">
+          {/* YELLOW FRAME */}
+          <div className="absolute -right-3 -top-3 z-0 h-full w-full border border-[#f4d629]" />
 
-            <div className="flex items-start justify-between">
-              <span className="text-xs font-black tracking-widest">
-                PERSONAL PORTFOLIO
-              </span>
+          {/* PROFILE IMAGE */}
+          <div className="relative z-10 aspect-square overflow-hidden bg-[#252525]">
 
-              <span className="text-xs font-bold">
-                2026 ©
-              </span>
-            </div>
+            <img
+              src="/images/profile.jpg"
+              alt="Portrait of Asep Saepullah"
+              className="h-full w-full object-cover object-center"
+            />
 
-            <div>
-              <p className="text-sm font-bold tracking-[0.3em]">
-                MY PHILOSOPHY
+            {/* IMAGE OVERLAY */}
+            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
+
+            {/* IMAGE CAPTION */}
+            <div className="absolute bottom-0 left-0 right-0 p-7 sm:p-10">
+
+              <p className="text-xs font-bold tracking-[0.3em] text-[#f4d629]">
+                INFORMATICS STUDENT
               </p>
 
-              <h2 className="mt-5 text-5xl font-black leading-[0.9] tracking-tighter sm:text-7xl">
-                LEARN.
+              <h2 className="mt-3 text-4xl font-black tracking-tighter text-white sm:text-5xl">
+                ASEP
                 <br />
-                BUILD.
-                <br />
-                INNOVATE.
+                SAEPULLAH.
               </h2>
-            </div>
 
-            <div className="flex items-end justify-between border-t border-black/30 pt-5">
-              <p className="text-xs font-bold tracking-widest">
-                ASPIRING DEVELOPER
-              </p>
-
-              <span className="text-4xl font-black">A.</span>
             </div>
 
           </div>
 
-          <div className="absolute -bottom-4 -right-3 -z-10 h-full w-full border border-[#f4d629]" />
+          {/* IMAGE FOOTER */}
+          <div className="relative z-10 mt-5 flex items-center justify-between text-[10px] font-bold tracking-[0.2em] text-[#999999]">
+            <span>PERSONAL PORTFOLIO</span>
+            <span>2026 ©</span>
+          </div>
 
         </div>
 
