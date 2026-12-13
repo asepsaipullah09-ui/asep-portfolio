@@ -51,7 +51,12 @@ function useGithub() {
   useEffect(() => {
     const ctl = new AbortController()
     const get = (path) =>
-      fetch(`https://api.github.com/users/${USER}${path}`, { signal: ctl.signal }).then((r) => (r.ok ? r.json() : null))
+      fetch(`https://api.github.com/users/${USER}${path}`, { signal: ctl.signal }).then((response) => {
+        if (!response.ok) {
+          throw new Error(`GitHub API request failed (${response.status})`)
+        }
+        return response.json()
+      })
     Promise.all([get(''), get('/repos?per_page=100&sort=pushed')])
       .then(([user, repos]) => setData({ user, repos: Array.isArray(repos) ? repos : [] }))
       .catch((error) => {
@@ -65,7 +70,7 @@ function useGithub() {
 }
 
 const Chapter = ({ n, label, aside, accent = 'text-gold', muted = 'text-white/50' }) => (
-  <div className="mb-14 flex items-baseline justify-between gap-4">
+  <div className="mb-10 flex flex-col items-start justify-between gap-3 sm:mb-14 sm:flex-row sm:items-baseline sm:gap-4">
     <p className={`font-mono text-xs uppercase tracking-[.3em] ${muted}`}>
       <b className={`font-display text-2xl font-normal tracking-normal ${accent}`}>CH. {n}</b>
       <span className="ml-3">{label}</span>
@@ -88,7 +93,7 @@ function Nav() {
   return (
     <header className="fixed inset-x-0 top-0 z-50 px-3 sm:px-6">
       <nav
-        className={`mx-auto flex max-w-7xl items-center justify-between rounded-full border px-5 py-3 transition-all duration-300 ${
+        className={`mx-auto flex max-w-7xl items-center justify-between rounded-full border px-3 py-2.5 transition-all duration-300 sm:px-5 sm:py-3 ${
           pill ? 'mt-3 border-white/10 bg-ink/70 backdrop-blur-md' : 'mt-10 border-transparent'
         }`}
       >
@@ -107,7 +112,7 @@ function Nav() {
               ))}
             </div>
           </details>
-          <a href="#ask" className="flex items-center gap-2 rounded-full bg-gold px-5 py-2.5 text-sm font-bold text-black">
+          <a href="#ask" className="flex items-center gap-2 rounded-full bg-gold px-3 py-2 text-xs font-bold text-black sm:px-5 sm:py-2.5 sm:text-sm">
             <i className="size-1.5 rounded-full bg-black" />Hire me
           </a>
         </div>
@@ -129,13 +134,13 @@ function Hero({ followers }) {
   const leave = () => ref.current && delete ref.current.dataset.lit
   return (
     <section id="top" onMouseMove={move} onMouseLeave={leave} className="relative flex min-h-screen flex-col justify-center px-6 pb-16 pt-32 lg:px-10">
-      <div className="absolute inset-x-6 top-4 flex justify-between font-mono text-[11px] uppercase tracking-[.25em] text-white/50 lg:inset-x-10">
+      <div className="absolute inset-x-6 top-4 flex justify-between gap-4 font-mono text-[9px] uppercase tracking-[.18em] text-white/50 sm:text-[11px] sm:tracking-[.25em] lg:inset-x-10">
         <span>A portfolio in five chapters</span><span>Est. 2026</span>
       </div>
       <div className="mx-auto grid w-full max-w-7xl items-center gap-12 lg:grid-cols-2">
         <div>
-          <h1 className="font-display text-[clamp(8rem,22vw,19rem)] uppercase leading-[.85]">Asep</h1>
-          <p className="mt-6 max-w-xl font-serif text-3xl italic leading-tight">
+          <h1 className="font-display text-[clamp(5.5rem,22vw,19rem)] uppercase leading-[.85]">Asep</h1>
+          <p className="mt-6 max-w-xl font-serif text-2xl italic leading-tight sm:text-3xl">
             Informatics Student / Developer. Building useful digital experiences across Web Development, Machine Learning, and IoT.
           </p>
           <p className="mt-10 font-mono text-xs font-bold uppercase tracking-[.25em] text-gold">Move the torch. Find the subject.</p>
@@ -147,19 +152,19 @@ function Hero({ followers }) {
               <img src="/images/profile.jpg" alt="" className="duo size-full object-cover" />
             </div>
           </div>
-          <div className="absolute -right-3 -top-8 w-44 -rotate-3 text-center text-crimson sm:-right-10">
+          <div className="absolute right-0 -top-5 w-32 -rotate-3 text-center text-crimson sm:-right-10 sm:top-[-2rem] sm:w-44">
             <svg viewBox="0 0 200 130" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" className="absolute inset-0 size-full">
               <path d="M32 66C26 28 120 8 172 30c30 14 18 58-22 72C100 120 30 108 24 74" />
             </svg>
-            <p className="relative pt-7 font-display text-6xl leading-none text-white">{followers}</p>
+            <p className="relative pt-5 font-display text-5xl leading-none text-white sm:pt-7 sm:text-6xl">{followers}</p>
             <p className="relative font-serif italic leading-none">people following along</p>
           </div>
-          <div className="absolute -bottom-3 left-0 -rotate-6 bg-gold px-6 py-3 font-mono text-xs font-bold uppercase tracking-widest text-black">
+          <div className="absolute -bottom-3 left-0 -rotate-6 bg-gold px-4 py-2.5 font-mono text-[10px] font-bold uppercase tracking-widest text-black sm:px-6 sm:py-3 sm:text-xs">
             React + Tailwind — current stack
           </div>
         </div>
       </div>
-      <p className="absolute inset-x-0 bottom-6 text-center font-mono text-[11px] uppercase tracking-[.3em] text-white/50">↓ Five chapters below</p>
+      <p className="absolute inset-x-0 bottom-5 text-center font-mono text-[9px] uppercase tracking-[.2em] text-white/50 sm:bottom-6 sm:text-[11px] sm:tracking-[.3em]">↓ Five chapters below</p>
     </section>
   )
 }
@@ -182,13 +187,13 @@ function Subject({ repoCount }) {
             <figcaption className="mt-3 font-mono text-[11px] uppercase tracking-[.25em] text-white/50">Fig. 02 — Asep Saepullah</figcaption>
           </figure>
           <div>
-            <p className="font-serif text-4xl leading-tight sm:text-5xl">
+            <p className="font-serif text-3xl leading-tight sm:text-4xl lg:text-5xl">
               Asep, an Informatics student with a strong interest in technology and{' '}
               <mark className="bg-gold px-1 text-black">software development</mark>. {repoCount} public repositories so far, and the next one is already open.
             </p>
             <dl className="mt-12 border-t border-white/15">
               {rows.map(([k, v]) => (
-                <div key={k} className="grid grid-cols-[9rem_1fr] border-b border-white/15 py-4">
+                <div key={k} className="grid grid-cols-[7rem_1fr] border-b border-white/15 py-4 sm:grid-cols-[9rem_1fr]">
                   <dt className="font-mono text-xs uppercase tracking-[.25em] text-white/50">{k}</dt>
                   <dd>{v}</dd>
                 </div>
@@ -219,7 +224,7 @@ function CaseFiles({ repos }) {
               <div className="grid gap-10 lg:grid-cols-2">
                 <div>
                   <p className="font-display text-3xl text-gold">02.{i + 1}</p>
-                  <h3 className="font-display text-6xl uppercase leading-none sm:text-7xl">{p.title}</h3>
+                  <h3 className="font-display text-5xl uppercase leading-none sm:text-6xl lg:text-7xl">{p.title}</h3>
                   <p className="mt-5 max-w-md text-white/70">{p.desc}</p>
                   <div className="mt-8 flex flex-wrap gap-x-8 gap-y-3 font-mono text-xs font-bold uppercase tracking-widest">
                     <a href={p.live || `${GITHUB}/${p.repo}`} target="_blank" rel="noreferrer" className="border-b-2 border-gold pb-1">
@@ -232,8 +237,8 @@ function CaseFiles({ repos }) {
                 </div>
                 <dl className="grid grid-cols-2 self-start">
                   {stats.map(([v, k], j) => (
-                    <div key={k} className={`border-white/15 p-6 ${j % 2 ? 'border-l' : ''} ${j > 1 ? 'border-t' : ''}`}>
-                      <dt className="font-display text-5xl leading-none text-gold">{v}</dt>
+                    <div key={k} className={`border-white/15 p-4 sm:p-6 ${j % 2 ? 'border-l' : ''} ${j > 1 ? 'border-t' : ''}`}>
+                      <dt className="break-words font-display text-3xl leading-none text-gold sm:text-5xl">{v}</dt>
                       <dd className="mt-2 font-mono text-[11px] uppercase tracking-[.25em] text-white/50">{k}</dd>
                     </div>
                   ))}
@@ -273,7 +278,7 @@ function Toolkit() {
     <section id="toolkit" className="reveal px-6 pb-28 pt-12 lg:px-10">
       <div className="mx-auto max-w-7xl">
         <Chapter n="03" label="Toolkit" aside="what's on the bench" />
-        <h2 className="font-display text-7xl uppercase leading-none sm:text-8xl">
+        <h2 className="font-display text-6xl uppercase leading-none sm:text-7xl lg:text-8xl">
           The <span className="font-serif normal-case italic">toolkit</span>
         </h2>
         <div className="mt-12 flex flex-wrap gap-4">
@@ -304,7 +309,7 @@ function Record({ repos, user }) {
               <li key={r.name} className="relative mb-9">
                 <span className="absolute -left-[3.15rem] top-2 size-4 rounded-full border-2 border-black bg-gold" />
                 <p className="font-mono text-xs font-bold">★ {r.stars}</p>
-                <a href={`${GITHUB}/${r.name}`} target="_blank" rel="noreferrer" className="font-display text-4xl uppercase leading-tight hover:underline">
+                <a href={`${GITHUB}/${r.name}`} target="_blank" rel="noreferrer" className="break-words font-display text-3xl uppercase leading-tight hover:underline sm:text-4xl">
                   {r.name.replace(/-/g, ' ')}
                 </a>
                 <p className="text-black/70">{r.desc}</p>
@@ -335,17 +340,17 @@ function Ask() {
     <section id="ask" className="bg-paper px-6 py-28 text-ink lg:px-10">
       <div className="mx-auto max-w-7xl">
         <Chapter n="05" label="The ask" aside="your move" accent="text-ink" muted="text-ink/60" />
-        <h2 className="text-center font-display text-[clamp(3.5rem,11vw,9rem)] uppercase leading-[.9]">
+        <h2 className="text-center font-display text-[clamp(3rem,11vw,9rem)] uppercase leading-[.9]">
           Pull me into <span className="font-serif normal-case italic text-crimson">something</span> worth building
         </h2>
-        <div className="mt-16 flex items-start justify-center gap-10">
+        <div className="mt-12 flex flex-col items-center justify-center gap-8 sm:mt-16 sm:flex-row sm:items-start sm:gap-10">
           <a href={`mailto:${EMAIL}`} aria-label="Hire Asep by email" className="pull block">
             <svg viewBox="0 0 120 120" className="mx-auto h-28 w-24" fill="none" stroke="currentColor" strokeWidth="3">
               <path d="M60 0v20M60 20C30 40 26 84 28 120M60 20c30 20 34 64 32 100" />
             </svg>
-            <span className="-mt-1 block rounded-full bg-gold px-12 py-6 font-display text-4xl uppercase shadow-[0_8px_0_#0d0d0d]">Hire me</span>
+            <span className="-mt-1 block rounded-full bg-gold px-8 py-5 font-display text-3xl uppercase shadow-[0_8px_0_#0d0d0d] sm:px-12 sm:py-6 sm:text-4xl">Hire me</span>
           </a>
-          <p className="mt-24 font-display text-7xl uppercase leading-none sm:text-8xl">
+          <p className="font-display text-6xl uppercase leading-none sm:mt-24 sm:text-7xl lg:text-8xl">
             <span className="font-serif normal-case italic">let's </span>
             <span className="text-crimson">Talk</span>
           </p>
@@ -362,9 +367,9 @@ function Ask() {
           <h3 className="font-display text-4xl uppercase">Prefer it plain</h3>
           <dl>
             {channels.map(([t, h, text]) => (
-              <div key={t} className="grid grid-cols-[7rem_1fr] border-b border-ink/20 py-3">
+              <div key={t} className="grid grid-cols-[6rem_1fr] border-b border-ink/20 py-3 sm:grid-cols-[7rem_1fr]">
                 <dt className="font-mono text-xs uppercase tracking-[.25em] text-ink/60">{t}</dt>
-                <dd><a href={h} className="hover:text-crimson">{text}</a></dd>
+                <dd><a href={h} className="break-all hover:text-crimson">{text}</a></dd>
               </div>
             ))}
           </dl>
@@ -390,7 +395,7 @@ export default function App() {
   }, [])
 
   return (
-    <main className="min-h-screen bg-ink text-[#f5f2e8]">
+    <main className="min-h-screen overflow-x-hidden bg-ink text-[#f5f2e8]">
       <Nav />
       <Hero followers={user?.followers ?? 9} />
       <Subject repoCount={user?.public_repos ?? 15} />
