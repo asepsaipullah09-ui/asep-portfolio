@@ -14,6 +14,9 @@ function App() {
           <a href="#about" className="transition-colors hover:text-[#f4d629]">
             ABOUT
           </a>
+          <a href="#toolkit" className="transition-colors hover:text-[#f4d629]">
+            TOOLKIT
+          </a>
           <a href="#work" className="transition-colors hover:text-[#f4d629]">
             WORK
           </a>
@@ -226,6 +229,166 @@ function App() {
 
             </div>
           </div>
+
+        </div>
+      </section>
+
+      {/* TOOLKIT SECTION */}
+      <section
+        id="toolkit"
+        className="border-t border-white/10 bg-[#111111] px-6 py-24 lg:px-12 lg:py-32"
+      >
+        <div className="mx-auto max-w-7xl">
+
+          {/* SECTION HEADER */}
+          <div className="mb-16">
+            <p className="mb-8 text-xs font-bold tracking-[0.3em] text-[#f4d629]">
+              02 — TOOLS & TECHNOLOGY
+            </p>
+
+            <h2 className="text-5xl font-black tracking-tighter sm:text-7xl">
+              MY <span className="text-[#f4d629]">TOOLKIT.</span>
+            </h2>
+
+            <p className="mt-6 max-w-xl leading-relaxed text-[#999999]">
+              Technologies, tools, and skills I'm exploring
+              and using to turn ideas into practical projects.
+            </p>
+          </div>
+
+          {/* SKILL CARDS */}
+          <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+
+            {/* CARD 1 */}
+            <div className="group border border-white/10 bg-[#191919] p-7 transition-all duration-300 hover:border-[#f4d629]">
+
+              <div className="mb-10 flex items-center justify-between">
+                <span className="text-4xl font-black text-[#f4d629]">
+                  01.
+                </span>
+                <span className="text-xs tracking-widest text-[#777777]">
+                  FRONTEND
+                </span>
+              </div>
+
+              <h3 className="mb-6 text-xl font-black text-white">
+                WEB DEVELOPMENT
+              </h3>
+
+              <div className="space-y-4">
+
+                {[
+                  ["HTML & CSS", "FOUNDATION"],
+                  ["JavaScript", "FOUNDATION"],
+                  ["React", "LEARNING"],
+                  ["Tailwind CSS", "LEARNING"],
+                ].map(([name, status]) => (
+                  <div
+                    key={name}
+                    className="flex items-center justify-between border-b border-white/10 pb-3"
+                  >
+                    <span className="text-sm text-[#dddddd]">
+                      {name}
+                    </span>
+
+                    <span className="text-[10px] font-bold tracking-wider text-[#f4d629]">
+                      {status}
+                    </span>
+                  </div>
+                ))}
+
+              </div>
+            </div>
+
+            {/* CARD 2 */}
+            <div className="group border border-white/10 bg-[#191919] p-7 transition-all duration-300 hover:border-[#f4d629]">
+
+              <div className="mb-10 flex items-center justify-between">
+                <span className="text-4xl font-black text-[#f4d629]">
+                  02.
+                </span>
+                <span className="text-xs tracking-widest text-[#777777]">
+                  PROGRAMMING
+                </span>
+              </div>
+
+              <h3 className="mb-6 text-xl font-black text-white">
+                CODE & DATA
+              </h3>
+
+              <div className="space-y-4">
+
+                {[
+                  ["Python", "BEGINNER"],
+                  ["C++", "FOUNDATION"],
+                  ["SQL", "FOUNDATION"],
+                  ["Machine Learning", "EXPLORING"],
+                ].map(([name, status]) => (
+                  <div
+                    key={name}
+                    className="flex items-center justify-between border-b border-white/10 pb-3"
+                  >
+                    <span className="text-sm text-[#dddddd]">
+                      {name}
+                    </span>
+
+                    <span className="text-[10px] font-bold tracking-wider text-[#f4d629]">
+                      {status}
+                    </span>
+                  </div>
+                ))}
+
+              </div>
+            </div>
+
+            {/* CARD 3 */}
+            <div className="group border border-white/10 bg-[#191919] p-7 transition-all duration-300 hover:border-[#f4d629] md:col-span-2 xl:col-span-1">
+
+              <div className="mb-10 flex items-center justify-between">
+                <span className="text-4xl font-black text-[#f4d629]">
+                  03.
+                </span>
+                <span className="text-xs tracking-widest text-[#777777]">
+                  WORKFLOW
+                </span>
+              </div>
+
+              <h3 className="mb-6 text-xl font-black text-white">
+                TOOLS & SYSTEMS
+              </h3>
+
+              <div className="space-y-4">
+
+                {[
+                  ["Git & GitHub", "PROJECT USE"],
+                  ["Visual Studio Code", "DAILY TOOL"],
+                  ["ESP32 & Wokwi", "PROJECT USE"],
+                  ["ThingSpeak", "PROJECT USE"],
+                ].map(([name, status]) => (
+                  <div
+                    key={name}
+                    className="flex items-center justify-between border-b border-white/10 pb-3"
+                  >
+                    <span className="text-sm text-[#dddddd]">
+                      {name}
+                    </span>
+
+                    <span className="text-[10px] font-bold tracking-wider text-[#f4d629]">
+                      {status}
+                    </span>
+                  </div>
+                ))}
+
+              </div>
+            </div>
+
+          </div>
+
+          {/* FOOTNOTE */}
+          <p className="mt-8 text-xs leading-relaxed text-[#777777]">
+            Always learning, experimenting, and improving through
+            hands-on projects and continuous practice.
+          </p>
 
         </div>
       </section>
