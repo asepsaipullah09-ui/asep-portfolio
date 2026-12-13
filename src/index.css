@@ -74,6 +74,34 @@ summary::-webkit-details-marker {
   transform: translateY(14px) rotate(-2deg);
 }
 
+.music-bar {
+  animation: musicBar 0.8s ease-in-out infinite alternate;
+}
+
+.music-bar-one {
+  height: 0.45rem;
+}
+
+.music-bar-two {
+  height: 1.25rem;
+  animation-delay: -0.25s;
+}
+
+.music-bar-three {
+  height: 0.8rem;
+  animation-delay: -0.5s;
+}
+
+@keyframes musicBar {
+  from {
+    transform: scaleY(0.45);
+  }
+
+  to {
+    transform: scaleY(1);
+  }
+}
+
 /* Scroll reveal */
 .js-motion .reveal {
   opacity: 0;
@@ -109,6 +137,10 @@ summary::-webkit-details-marker {
 
   .pull:hover {
     transform: none;
+  }
+
+  .music-bar {
+    animation: none;
   }
 
   .torch-photo {
