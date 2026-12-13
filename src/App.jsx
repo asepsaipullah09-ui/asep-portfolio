@@ -758,6 +758,29 @@ function App() {
                   </span>
                 </a>
 
+                {/* LINKEDIN */}
+                <a
+                  href="https://www.linkedin.com/in/asep-saepullah-9a0382388/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Visit Asep Saepullah on LinkedIn"
+                  className="group flex items-center justify-between border-b border-white/10 py-7"
+                >
+                  <div>
+                    <p className="text-xl font-black text-white transition-colors group-hover:text-[#f4d629]">
+                      LINKEDIN
+                    </p>
+
+                    <p className="mt-2 text-sm text-[#888888]">
+                      linkedin.com/in/asep-saepullah-9a0382388
+                    </p>
+                  </div>
+
+                  <span className="text-2xl text-[#f4d629] transition-transform group-hover:-translate-y-1 group-hover:translate-x-1">
+                    ↗
+                  </span>
+                </a>
+
                 {/* EMAIL */}
                 <a
                   href="mailto:asep.saipullah09@gmail.com"
