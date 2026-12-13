@@ -483,16 +483,16 @@ function App() {
           </div>
 
           {/* PROJECT GRID */}
-          <div className="grid gap-8 md:grid-cols-2 xl:grid-cols-3">
+          <div className="grid gap-6 md:grid-cols-2">
 
             {/* PROJECT 01 */}
-            <article className="group overflow-hidden border border-white/10 bg-[#191919] transition-all duration-300 hover:border-[#f4d629]">
+            <article className="group overflow-hidden border border-white/10 bg-[#191919] transition-all duration-300 hover:border-[#f4d629] md:col-span-2 md:grid md:grid-cols-[1.2fr_0.8fr]">
 
-              <div className="overflow-hidden bg-[#191919]">
+              <div className="h-full min-h-[300px] overflow-hidden bg-[#191919]">
                 <img
                   src="/images/projects/pos-warung-bizpoint.webp"
-                  alt="POS Warung Bizpoint login interface"
-                  className="aspect-[16/9] w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  alt="POS Warung Bizpoint application"
+                  className="h-full min-h-[300px] w-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
               </div>
 
@@ -503,7 +503,7 @@ function App() {
                     01 / WEB APP
                   </span>
                   <span className="text-[10px] font-bold text-[#999999]">
-                    LIVE APPLICATION
+                    FEATURED PROJECT
                   </span>
                 </div>
 
@@ -548,7 +548,7 @@ function App() {
                     02 / WEB
                   </span>
                   <span className="text-[10px] font-bold text-[#999999]">
-                    LIVE APPLICATION
+                    WEB APPLICATION
                   </span>
                 </div>
 
@@ -614,7 +614,7 @@ function App() {
                     03 / INTERNET OF THINGS
                   </span>
                   <span className="text-[10px] font-bold text-[#999999]">
-                    IOT PROJECT
+                    IOT SYSTEM
                   </span>
                 </div>
 
