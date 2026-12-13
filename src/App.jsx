@@ -1,854 +1,408 @@
+import { useEffect, useRef, useState } from 'react'
 
-import { useEffect } from 'react'
+const USER = 'asepsaipullah09-ui'
+const GITHUB = `https://github.com/${USER}`
+const LINKEDIN = 'https://www.linkedin.com/in/asep-saepullah-9a0382388/'
+const EMAIL = 'asep.saipullah09@gmail.com'
 
-function App() {
+const NAV = [
+  ['Ch. Subject', '#subject'],
+  ['Case files', '#case-files'],
+  ['Toolkit', '#toolkit'],
+  ['Record', '#record'],
+]
+
+const PROJECTS = [
+  {
+    repo: 'pos-warung-bizpoint',
+    title: 'POS Warung Bizpoint',
+    desc: 'A web-based cashier and foodcourt management application featuring separate access roles for cashiers, kitchen staff, and owners.',
+    img: '/images/projects/pos-warung-bizpoint.webp',
+    live: 'https://pos-warung-bizpoint.vercel.app/',
+    stack: ['HTML', 'CSS', 'JavaScript'],
+  },
+  {
+    repo: 'warung-digital',
+    title: 'Warung Digital',
+    desc: 'A web-based warung management system featuring financial dashboards, inventory monitoring, stock management, and daily business reporting.',
+    img: '/images/projects/warung-digital.webp',
+    live: 'https://warung-digital-llac.vercel.app/',
+    stack: ['Next.js', 'React', 'Supabase', 'Tailwind CSS', 'TypeScript'],
+  },
+  {
+    repo: 'dashboard-iot',
+    title: 'SoilNex',
+    desc: 'An ESP32-based soil monitoring system that observes soil pH, moisture, and temperature, with pump control and fertilizer recommendations.',
+    img: '/images/projects/soilnex-dashboard.webp',
+    stack: ['ESP32', 'Wokwi', 'ThingSpeak', 'IoT', 'JavaScript'],
+  },
+]
+
+const TOOLKIT = [
+  ['HTML & CSS', 'Foundation'], ['JavaScript', 'Foundation'], ['React', 'Learning'],
+  ['Tailwind CSS', 'Learning'], ['Python', 'Beginner'], ['C++', 'Foundation'],
+  ['SQL', 'Foundation'], ['Machine Learning', 'Exploring'], ['Git & GitHub', 'Project use'],
+  ['Visual Studio Code', 'Daily tool'], ['ESP32 & Wokwi', 'Project use'], ['ThingSpeak', 'Project use'],
+]
+const TILT = ['-rotate-2', 'rotate-1', '-rotate-1', 'rotate-2']
+
+function useGithub() {
+  const [data, setData] = useState({ user: null, repos: [] })
   useEffect(() => {
-    const elements = document.querySelectorAll('.reveal-on-scroll')
-
-    document.documentElement.classList.add('js-motion')
-
-    if (!('IntersectionObserver' in window)) {
-      elements.forEach((element) => {
-        element.classList.add('is-visible')
+    const ctl = new AbortController()
+    const get = (path) =>
+      fetch(`https://api.github.com/users/${USER}${path}`, { signal: ctl.signal }).then((r) => (r.ok ? r.json() : null))
+    Promise.all([get(''), get('/repos?per_page=100&sort=pushed')])
+      .then(([user, repos]) => setData({ user, repos: Array.isArray(repos) ? repos : [] }))
+      .catch((error) => {
+        if (error.name !== 'AbortError') {
+          console.error('Unable to load GitHub profile data.', error)
+        }
       })
-      return
-    }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible')
-            observer.unobserve(entry.target)
-          }
-        })
-      },
-      {
-        threshold: 0.12,
-      }
-    )
-
-    elements.forEach((element) => observer.observe(element))
-
-    return () => observer.disconnect()
+    return () => ctl.abort()
   }, [])
+  return data
+}
 
+const Chapter = ({ n, label, aside, accent = 'text-gold', muted = 'text-white/50' }) => (
+  <div className="mb-14 flex items-baseline justify-between gap-4">
+    <p className={`font-mono text-xs uppercase tracking-[.3em] ${muted}`}>
+      <b className={`font-display text-2xl font-normal tracking-normal ${accent}`}>CH. {n}</b>
+      <span className="ml-3">{label}</span>
+    </p>
+    <p className={`font-serif text-xl italic ${muted}`}>{aside}</p>
+  </div>
+)
+
+function Nav() {
+  const [pill, setPill] = useState(false)
+  useEffect(() => {
+    const on = () => setPill(window.scrollY > 40)
+    on()
+    window.addEventListener('scroll', on, { passive: true })
+    return () => window.removeEventListener('scroll', on)
+  }, [])
+  const link = 'flex items-center gap-2 text-sm font-medium text-white/80 transition-colors hover:text-gold'
+  const dot = <i className="size-1.5 rounded-full bg-gold" />
+  const closeMenu = (event) => event.currentTarget.closest('details')?.removeAttribute('open')
   return (
-    <main className="min-h-screen bg-[#111111] text-[#f5f2e8]">
-
-      {/* NAVBAR */}
-      <nav className="animate-fade-down mx-auto flex max-w-7xl items-center justify-between gap-4 px-6 py-7 lg:px-12">
-
-        {/* LOGO */}
-        <a href="#" className="text-3xl font-black tracking-tighter">
-          A<span className="text-[#f4d629]">.</span>S
+    <header className="fixed inset-x-0 top-0 z-50 px-3 sm:px-6">
+      <nav
+        className={`mx-auto flex max-w-7xl items-center justify-between rounded-full border px-5 py-3 transition-all duration-300 ${
+          pill ? 'mt-3 border-white/10 bg-ink/70 backdrop-blur-md' : 'mt-10 border-transparent'
+        }`}
+      >
+        <a href="#top" className="font-display text-3xl leading-none tracking-wide">
+          A<span className="text-gold">•</span>S
         </a>
-
-        {/* DESKTOP NAVIGATION */}
-        <div className="hidden items-center gap-8 text-xs font-semibold tracking-widest sm:flex">
-          <a href="#about" className="transition-colors hover:text-[#f4d629]">
-            ABOUT
-          </a>
-          <a href="#toolkit" className="transition-colors hover:text-[#f4d629]">
-            TOOLKIT
-          </a>
-          <a href="#work" className="transition-colors hover:text-[#f4d629]">
-            WORK
-          </a>
-          <a href="#contact" className="transition-colors hover:text-[#f4d629]">
-            CONTACT
+        <div className="flex items-center gap-8">
+          {NAV.map(([t, h]) => (
+            <a key={h} href={h} className={`${link} hidden md:flex`}>{dot}{t}</a>
+          ))}
+          <details className="relative md:hidden">
+            <summary className="cursor-pointer list-none font-mono text-xs font-bold tracking-widest">MENU +</summary>
+            <div className="absolute right-0 top-full mt-4 flex min-w-44 flex-col gap-4 rounded-2xl border border-white/10 bg-ink/95 p-5">
+              {NAV.map(([t, h]) => (
+                <a key={h} href={h} onClick={closeMenu} className={link}>{dot}{t}</a>
+              ))}
+            </div>
+          </details>
+          <a href="#ask" className="flex items-center gap-2 rounded-full bg-gold px-5 py-2.5 text-sm font-bold text-black">
+            <i className="size-1.5 rounded-full bg-black" />Hire me
           </a>
         </div>
-
-        {/* MOBILE NAVIGATION */}
-        <details className="relative sm:hidden">
-
-          <summary className="cursor-pointer list-none border border-white/20 px-4 py-3 text-xs font-bold tracking-widest text-white">
-            MENU +
-          </summary>
-
-          <div className="absolute right-0 top-full z-50 mt-3 flex min-w-44 flex-col border border-white/10 bg-[#191919] p-3 shadow-xl">
-
-            <a href="#about" className="px-3 py-3 text-xs font-bold text-white hover:text-[#f4d629]">
-              ABOUT
-            </a>
-
-            <a href="#toolkit" className="px-3 py-3 text-xs font-bold text-white hover:text-[#f4d629]">
-              TOOLKIT
-            </a>
-
-            <a href="#work" className="px-3 py-3 text-xs font-bold text-white hover:text-[#f4d629]">
-              WORK
-            </a>
-
-            <a href="#contact" className="px-3 py-3 text-xs font-bold text-white hover:text-[#f4d629]">
-              CONTACT
-            </a>
-
-          </div>
-
-        </details>
-
-        {/* CONTACT BUTTON */}
-        <a
-          href="#contact"
-          className="hidden border border-[#f4d629] px-4 py-3 text-xs font-bold tracking-wider text-[#f4d629] transition-all hover:bg-[#f4d629] hover:text-black sm:inline-flex"
-        >
-          LET'S TALK ↗
-        </a>
-
       </nav>
-
-      {/* HERO SECTION */}
-      <section className="animate-fade-up mx-auto grid max-w-7xl items-center gap-12 px-6 pb-20 pt-16 lg:grid-cols-2 lg:px-12 lg:py-24">
-
-        {/* LEFT CONTENT */}
-        <div>
-
-          <p className="mb-8 text-xs font-bold tracking-[0.3em] text-[#f4d629]">
-            INFORMATICS STUDENT / DEVELOPER
-          </p>
-
-          <h1 className="text-7xl font-black leading-[0.85] tracking-[-0.07em] sm:text-8xl lg:text-[110px]">
-            HELLO,
-            <br />
-            I'M
-            <br />
-            <span className="text-[#f4d629]">ASEP.</span>
-          </h1>
-
-          <p className="mt-10 max-w-lg text-lg leading-relaxed text-[#aaaaaa]">
-            I'm an Informatics student learning to build
-            useful digital experiences while exploring
-            Web Development, Machine Learning, and IoT.
-          </p>
-
-          <div className="mt-10 flex flex-wrap items-center gap-5">
-
-            <a
-              href="#work"
-              className="bg-[#f4d629] px-7 py-4 text-sm font-black text-black transition-transform hover:-translate-y-1"
-            >
-              EXPLORE MY WORK ↗
-            </a>
-
-            <a
-              href="#about"
-              className="text-xs font-bold tracking-widest text-white hover:text-[#f4d629]"
-            >
-              MORE ABOUT ME ↓
-            </a>
-
-          </div>
-
-        </div>
-
-        {/* RIGHT VISUAL — PROFESSIONAL PORTRAIT */}
-        <div className="relative mx-auto w-full max-w-[470px]">
-
-          {/* YELLOW FRAME */}
-          <div className="absolute -right-3 -top-3 z-0 h-full w-full border border-[#f4d629]" />
-
-          {/* PROFILE IMAGE */}
-          <div className="relative z-10 aspect-square overflow-hidden bg-[#252525]">
-
-            <img
-              src="/images/profile.jpg"
-              alt="Portrait of Asep Saepullah"
-              className="h-full w-full object-cover object-center"
-            />
-
-            {/* IMAGE OVERLAY */}
-            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
-
-            {/* IMAGE CAPTION */}
-            <div className="absolute bottom-0 left-0 right-0 p-7 sm:p-10">
-
-              <p className="text-xs font-bold tracking-[0.3em] text-[#f4d629]">
-                INFORMATICS STUDENT
-              </p>
-
-              <h2 className="mt-3 text-4xl font-black tracking-tighter text-white sm:text-5xl">
-                ASEP
-                <br />
-                SAEPULLAH.
-              </h2>
-
-            </div>
-
-          </div>
-
-          {/* IMAGE FOOTER */}
-          <div className="relative z-10 mt-5 flex items-center justify-between text-[10px] font-bold tracking-[0.2em] text-[#999999]">
-            <span>PERSONAL PORTFOLIO</span>
-            <span>2026 ©</span>
-          </div>
-
-        </div>
-
-      </section>
-
-      {/* ABOUT SECTION */}
-      <section
-        id="about"
-        className="reveal-on-scroll border-t border-white/10 bg-[#171717] px-6 py-24 lg:px-12 lg:py-32"
-      >
-        <div className="mx-auto max-w-7xl">
-
-          {/* SECTION LABEL */}
-          <div className="mb-16 flex items-center gap-4">
-            <span className="h-px w-12 bg-[#f4d629]" />
-            <p className="text-xs font-bold tracking-[0.3em] text-[#f4d629]">
-              01 — GET TO KNOW ME
-            </p>
-          </div>
-
-          <div className="grid gap-16 lg:grid-cols-2">
-
-            {/* LEFT CONTENT */}
-            <div>
-              <h2 className="text-5xl font-black leading-[0.9] tracking-tighter sm:text-7xl">
-                MORE THAN
-                <br />
-                JUST A
-                <br />
-                <span className="text-[#f4d629]">
-                  DEVELOPER.
-                </span>
-              </h2>
-
-              <p className="mt-8 max-w-md text-lg leading-relaxed text-[#aaaaaa]">
-                Curious mind. Continuous learner.
-                Always looking for something new to build.
-              </p>
-            </div>
-
-            {/* RIGHT CONTENT */}
-            <div className="flex flex-col justify-center">
-
-              <p className="text-xl leading-relaxed text-[#eeeeee]">
-                I'm Asep, an Informatics student with
-                a strong interest in technology and
-                software development.
-              </p>
-
-              <p className="mt-6 leading-relaxed text-[#999999]">
-                My journey focuses on learning Web Development
-                while exploring Machine Learning and Internet
-                of Things. I enjoy turning ideas into practical
-                projects, experimenting with new technologies,
-                and improving my skills through hands-on experience.
-              </p>
-
-              <div className="mt-10 grid grid-cols-2 gap-6 border-t border-white/10 pt-8">
-
-                <div>
-                  <p className="text-3xl font-black text-[#f4d629]">
-                    01.
-                  </p>
-                  <h3 className="mt-2 font-bold text-white">
-                    WEB DEVELOPMENT
-                  </h3>
-                  <p className="mt-2 text-sm text-[#999999]">
-                    Building digital experiences.
-                  </p>
-                </div>
-
-                <div>
-                  <p className="text-3xl font-black text-[#f4d629]">
-                    02.
-                  </p>
-                  <h3 className="mt-2 font-bold text-white">
-                    MACHINE LEARNING
-                  </h3>
-                  <p className="mt-2 text-sm text-[#999999]">
-                    Exploring intelligent technology.
-                  </p>
-                </div>
-
-                <div>
-                  <p className="text-3xl font-black text-[#f4d629]">
-                    03.
-                  </p>
-                  <h3 className="mt-2 font-bold text-white">
-                    INTERNET OF THINGS
-                  </h3>
-                  <p className="mt-2 text-sm text-[#999999]">
-                    Connecting software and hardware.
-                  </p>
-                </div>
-
-                <div>
-                  <p className="text-3xl font-black text-[#f4d629]">
-                    04.
-                  </p>
-                  <h3 className="mt-2 font-bold text-white">
-                    CONTINUOUS LEARNING
-                  </h3>
-                  <p className="mt-2 text-sm text-[#999999]">
-                    Growing through experimentation.
-                  </p>
-                </div>
-
-              </div>
-
-            </div>
-          </div>
-
-        </div>
-      </section>
-
-      {/* TOOLKIT SECTION */}
-      <section
-        id="toolkit"
-        className="reveal-on-scroll border-t border-white/10 bg-[#111111] px-6 py-24 lg:px-12 lg:py-32"
-      >
-        <div className="mx-auto max-w-7xl">
-
-          {/* SECTION HEADER */}
-          <div className="mb-16">
-            <p className="mb-8 text-xs font-bold tracking-[0.3em] text-[#f4d629]">
-              02 — TOOLS & TECHNOLOGY
-            </p>
-
-            <h2 className="text-5xl font-black tracking-tighter sm:text-7xl">
-              MY <span className="text-[#f4d629]">TOOLKIT.</span>
-            </h2>
-
-            <p className="mt-6 max-w-xl leading-relaxed text-[#999999]">
-              Technologies, tools, and skills I'm exploring
-              and using to turn ideas into practical projects.
-            </p>
-          </div>
-
-          {/* SKILL CARDS */}
-          <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-
-            {/* CARD 1 */}
-            <div className="group border border-white/10 bg-[#191919] p-7 transition-all duration-300 hover:border-[#f4d629]">
-
-              <div className="mb-10 flex items-center justify-between">
-                <span className="text-4xl font-black text-[#f4d629]">
-                  01.
-                </span>
-                <span className="text-xs tracking-widest text-[#777777]">
-                  FRONTEND
-                </span>
-              </div>
-
-              <h3 className="mb-6 text-xl font-black text-white">
-                WEB DEVELOPMENT
-              </h3>
-
-              <div className="space-y-4">
-
-                {[
-                  ["HTML & CSS", "FOUNDATION"],
-                  ["JavaScript", "FOUNDATION"],
-                  ["React", "LEARNING"],
-                  ["Tailwind CSS", "LEARNING"],
-                ].map(([name, status]) => (
-                  <div
-                    key={name}
-                    className="flex items-center justify-between border-b border-white/10 pb-3"
-                  >
-                    <span className="text-sm text-[#dddddd]">
-                      {name}
-                    </span>
-
-                    <span className="text-[10px] font-bold tracking-wider text-[#f4d629]">
-                      {status}
-                    </span>
-                  </div>
-                ))}
-
-              </div>
-            </div>
-
-            {/* CARD 2 */}
-            <div className="group border border-white/10 bg-[#191919] p-7 transition-all duration-300 hover:border-[#f4d629]">
-
-              <div className="mb-10 flex items-center justify-between">
-                <span className="text-4xl font-black text-[#f4d629]">
-                  02.
-                </span>
-                <span className="text-xs tracking-widest text-[#777777]">
-                  PROGRAMMING
-                </span>
-              </div>
-
-              <h3 className="mb-6 text-xl font-black text-white">
-                CODE & DATA
-              </h3>
-
-              <div className="space-y-4">
-
-                {[
-                  ["Python", "BEGINNER"],
-                  ["C++", "FOUNDATION"],
-                  ["SQL", "FOUNDATION"],
-                  ["Machine Learning", "EXPLORING"],
-                ].map(([name, status]) => (
-                  <div
-                    key={name}
-                    className="flex items-center justify-between border-b border-white/10 pb-3"
-                  >
-                    <span className="text-sm text-[#dddddd]">
-                      {name}
-                    </span>
-
-                    <span className="text-[10px] font-bold tracking-wider text-[#f4d629]">
-                      {status}
-                    </span>
-                  </div>
-                ))}
-
-              </div>
-            </div>
-
-            {/* CARD 3 */}
-            <div className="group border border-white/10 bg-[#191919] p-7 transition-all duration-300 hover:border-[#f4d629] md:col-span-2 xl:col-span-1">
-
-              <div className="mb-10 flex items-center justify-between">
-                <span className="text-4xl font-black text-[#f4d629]">
-                  03.
-                </span>
-                <span className="text-xs tracking-widest text-[#777777]">
-                  WORKFLOW
-                </span>
-              </div>
-
-              <h3 className="mb-6 text-xl font-black text-white">
-                TOOLS & SYSTEMS
-              </h3>
-
-              <div className="space-y-4">
-
-                {[
-                  ["Git & GitHub", "PROJECT USE"],
-                  ["Visual Studio Code", "DAILY TOOL"],
-                  ["ESP32 & Wokwi", "PROJECT USE"],
-                  ["ThingSpeak", "PROJECT USE"],
-                ].map(([name, status]) => (
-                  <div
-                    key={name}
-                    className="flex items-center justify-between border-b border-white/10 pb-3"
-                  >
-                    <span className="text-sm text-[#dddddd]">
-                      {name}
-                    </span>
-
-                    <span className="text-[10px] font-bold tracking-wider text-[#f4d629]">
-                      {status}
-                    </span>
-                  </div>
-                ))}
-
-              </div>
-            </div>
-
-          </div>
-
-          {/* FOOTNOTE */}
-          <p className="mt-8 text-xs leading-relaxed text-[#777777]">
-            Always learning, experimenting, and improving through
-            hands-on projects and continuous practice.
-          </p>
-
-        </div>
-      </section>
-
-      {/* PROJECTS SECTION */}
-      <section
-        id="work"
-        className="reveal-on-scroll border-t border-white/10 bg-[#111111] px-6 py-24 lg:px-12 lg:py-32"
-      >
-        <div className="mx-auto max-w-7xl">
-
-          {/* SECTION HEADER */}
-          <div className="mb-16">
-            <p className="mb-8 text-xs font-bold tracking-[0.3em] text-[#f4d629]">
-              03 — SELECTED WORKS
-            </p>
-
-            <h2 className="text-5xl font-black tracking-tighter sm:text-7xl">
-              SELECTED <span className="text-[#f4d629]">PROJECTS.</span>
-            </h2>
-
-            <p className="mt-6 max-w-xl leading-relaxed text-[#999999]">
-              A collection of projects, experiments, and
-              ideas I've been working on throughout my
-              development journey.
-            </p>
-          </div>
-
-          {/* PROJECT GRID */}
-          <div className="grid gap-6 md:grid-cols-2">
-
-            {/* PROJECT 01 */}
-            <article className="group overflow-hidden border border-white/10 bg-[#191919] transition-all duration-300 hover:border-[#f4d629] md:col-span-2 md:grid md:grid-cols-[1.2fr_0.8fr]">
-
-              <div className="h-auto overflow-hidden bg-[#191919] md:h-full md:min-h-[300px]">
-                <img
-                  src="/images/projects/pos-warung-bizpoint.webp"
-                  alt="POS Warung Bizpoint application"
-                  className="aspect-[16/9] h-auto w-full object-cover transition-transform duration-500 group-hover:scale-105 md:h-full md:min-h-[300px]"
-                />
-              </div>
-
-              <div className="p-7">
-
-                <div className="mb-5 flex items-center justify-between">
-                  <span className="text-xs font-bold tracking-widest text-[#f4d629]">
-                    01 / WEB APP
-                  </span>
-                  <span className="text-[10px] font-bold text-[#999999]">
-                    FEATURED PROJECT
-                  </span>
-                </div>
-
-                <h3 className="text-xl font-black text-white">
-                  POS Warung Bizpoint
-                </h3>
-
-                <p className="mt-4 text-sm leading-relaxed text-[#999999]">
-                  A web-based cashier and foodcourt management
-                  application featuring separate access roles
-                  for cashiers, kitchen staff, and owners.
-                </p>
-
-                <a
-                  href="https://pos-warung-bizpoint.vercel.app/"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="mt-8 block border-t border-white/10 pt-5 text-xs font-bold tracking-widest text-[#f4d629] transition-colors hover:text-white"
-                >
-                  VIEW LIVE APPLICATION ↗
-                </a>
-
-                <a
-                  href="https://github.com/asepsaipullah09-ui/pos-warung-bizpoint"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="mt-4 block text-xs font-bold tracking-widest text-white hover:text-[#f4d629]"
-                >
-                  VIEW SOURCE CODE ↗
-                </a>
-
-              </div>
-            </article>
-
-            {/* PROJECT 02 */}
-            <article className="group overflow-hidden border border-white/10 bg-[#191919] transition-all duration-300 hover:border-[#f4d629]">
-
-              <div className="overflow-hidden bg-[#191919]">
-                <img
-                  src="/images/projects/warung-digital.webp"
-                  alt="Warung Digital WarungKu management dashboard"
-                  className="aspect-[16/9] w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  loading="lazy"
-                />
-              </div>
-
-              <div className="p-7">
-
-                <div className="mb-5 flex items-center justify-between">
-                  <span className="text-xs font-bold tracking-widest text-[#f4d629]">
-                    02 / WEB
-                  </span>
-                  <span className="text-[10px] font-bold text-[#999999]">
-                    WEB APPLICATION
-                  </span>
-                </div>
-
-                <h3 className="text-xl font-black text-white">
-                  Warung Digital
-                </h3>
-
-                <p className="mt-4 text-sm leading-relaxed text-[#999999]">
-                  A web-based warung management system featuring
-                  financial dashboards, inventory monitoring,
-                  stock management, and daily business reporting.
-                </p>
-
-                <div className="mt-6 flex flex-wrap gap-2">
-                  {[
-                    "Next.js",
-                    "React",
-                    "Supabase",
-                    "Tailwind CSS",
-                    "TypeScript"
-                  ].map((tech) => (
-                    <span
-                      key={tech}
-                      className="border border-white/10 px-3 py-2 text-[10px] font-bold text-[#cccccc]"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-
-                <a
-                  href="https://warung-digital-llac.vercel.app/"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="mt-8 block border-t border-white/10 pt-5 text-xs font-bold tracking-widest text-[#f4d629] transition-colors hover:text-white"
-                >
-                  VIEW LIVE APPLICATION ↗
-                </a>
-
-                <a
-                  href="https://github.com/asepsaipullah09-ui/warung-digital"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="mt-4 block text-xs font-bold tracking-widest text-white transition-colors hover:text-[#f4d629]"
-                >
-                  VIEW SOURCE CODE ↗
-                </a>
-
-              </div>
-            </article>
-
-            {/* PROJECT 03 — SOILNEX */}
-            <article className="group overflow-hidden border border-white/10 bg-[#191919] transition-all duration-300 hover:border-[#f4d629]">
-
-              {/* PROJECT IMAGE */}
-              <div className="overflow-hidden bg-[#0a0d11]">
-                <img
-                  src="/images/projects/soilnex-dashboard.webp"
-                  alt="SoilNex Industrial IoT Monitoring Dashboard"
-                  className="aspect-[16/9] w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  loading="lazy"
-                />
-              </div>
-
-              <div className="p-7">
-
-                <div className="mb-5 flex items-center justify-between">
-                  <span className="text-xs font-bold tracking-widest text-[#f4d629]">
-                    03 / INTERNET OF THINGS
-                  </span>
-                  <span className="text-[10px] font-bold text-[#999999]">
-                    IOT SYSTEM
-                  </span>
-                </div>
-
-                <h3 className="text-xl font-black text-white">
-                  SoilNex — Smart Soil Monitoring
-                </h3>
-
-                <p className="mt-4 text-sm leading-relaxed text-[#999999]">
-                  An ESP32-based soil monitoring system designed
-                  to observe soil pH, moisture, and temperature.
-                  The dashboard also provides pump control and
-                  fertilizer recommendations based on soil conditions.
-                </p>
-
-                <div className="mt-6 flex flex-wrap gap-2">
-                  {[
-                    "ESP32",
-                    "Wokwi",
-                    "ThingSpeak",
-                    "IoT",
-                    "JavaScript"
-                  ].map((tech) => (
-                    <span
-                      key={tech}
-                      className="border border-white/10 px-3 py-2 text-[10px] font-bold text-[#cccccc]"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-
-                <a
-                  href="https://github.com/asepsaipullah09-ui/dashboard-iot"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="mt-8 block border-t border-white/10 pt-5 text-xs font-bold tracking-widest text-[#f4d629] transition-colors hover:text-white"
-                >
-                  VIEW SOURCE CODE ↗
-                </a>
-
-              </div>
-            </article>
-
-          </div>
-
-          {/* BOTTOM TEXT */}
-          <div className="mt-16 border-t border-white/10 pt-8">
-            <p className="text-sm text-[#777777]">
-              MORE IDEAS. MORE EXPERIMENTS. MORE TO BUILD.
-            </p>
-          </div>
-
-        </div>
-      </section>
-
-      {/* CONTACT SECTION */}
-      <section
-        id="contact"
-        className="reveal-on-scroll border-t border-white/10 bg-[#171717] px-6 py-24 lg:px-12 lg:py-32"
-      >
-        <div className="mx-auto max-w-7xl">
-
-          {/* SECTION HEADER */}
-          <p className="mb-10 text-xs font-bold tracking-[0.3em] text-[#f4d629]">
-            04 — GET IN TOUCH
-          </p>
-
-          <div className="grid gap-16 lg:grid-cols-2">
-
-            {/* LEFT CONTENT */}
-            <div>
-              <h2 className="text-6xl font-black leading-[0.9] tracking-tighter sm:text-8xl">
-                LET'S
-                <br />
-                BUILD
-                <br />
-                <span className="text-[#f4d629]">
-                  SOMETHING.
-                </span>
-              </h2>
-
-              <p className="mt-10 max-w-lg text-lg leading-relaxed text-[#aaaaaa]">
-                Have an idea, project, or opportunity?
-                I'm always interested in learning,
-                collaborating, and building meaningful
-                digital experiences.
-              </p>
-
-              <a
-                href="https://github.com/asepsaipullah09-ui"
-                target="_blank"
-                rel="noreferrer"
-                className="mt-10 inline-flex items-center gap-4 bg-[#f4d629] px-8 py-5 text-sm font-black text-black transition-all hover:-translate-y-1 hover:bg-white"
-              >
-                LET'S CONNECT
-                <span className="text-xl">↗</span>
-              </a>
-            </div>
-
-            {/* RIGHT CONTENT */}
-            <div className="flex flex-col justify-center">
-
-              <div className="border-y border-white/10 py-8">
-
-                <p className="mb-8 text-xs font-bold tracking-[0.3em] text-[#777777]">
-                  FIND ME ONLINE
-                </p>
-
-                {/* GITHUB */}
-                <a
-                  href="https://github.com/asepsaipullah09-ui"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="group flex items-center justify-between border-b border-white/10 py-7"
-                >
-                  <div>
-                    <p className="text-xl font-black text-white transition-colors group-hover:text-[#f4d629]">
-                      GITHUB
-                    </p>
-                    <p className="mt-2 text-sm text-[#888888]">
-                      github.com/asepsaipullah09-ui
-                    </p>
-                  </div>
-                  <span className="text-2xl text-[#f4d629] transition-transform group-hover:-translate-y-1 group-hover:translate-x-1">
-                    ↗
-                  </span>
-                </a>
-
-                {/* LINKEDIN */}
-                <a
-                  href="https://www.linkedin.com/in/asep-saepullah-9a0382388/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Visit Asep Saepullah on LinkedIn"
-                  className="group flex items-center justify-between border-b border-white/10 py-7"
-                >
-                  <div>
-                    <p className="text-xl font-black text-white transition-colors group-hover:text-[#f4d629]">
-                      LINKEDIN
-                    </p>
-
-                    <p className="mt-2 text-sm text-[#888888]">
-                      linkedin.com/in/asep-saepullah-9a0382388
-                    </p>
-                  </div>
-
-                  <span className="text-2xl text-[#f4d629] transition-transform group-hover:-translate-y-1 group-hover:translate-x-1">
-                    ↗
-                  </span>
-                </a>
-
-                {/* EMAIL */}
-                <a
-                  href="mailto:asep.saipullah09@gmail.com"
-                  className="group flex items-center justify-between py-7"
-                >
-                  <div>
-                    <p className="text-xl font-black text-white transition-colors group-hover:text-[#f4d629]">
-                      EMAIL
-                    </p>
-                    <p className="mt-2 text-sm text-[#888888]">
-                      asep.saipullah09@gmail.com
-                    </p>
-                  </div>
-                  <span className="text-2xl text-[#f4d629] transition-transform group-hover:-translate-y-1 group-hover:translate-x-1">
-                    ↗
-                  </span>
-                </a>
-
-              </div>
-
-              <div className="mt-10">
-                <p className="text-xs font-bold tracking-[0.3em] text-[#f4d629]">
-                  CURRENTLY FOCUSED ON
-                </p>
-
-                <p className="mt-5 text-2xl font-black leading-relaxed text-white">
-                  WEB DEVELOPMENT.
-                  <br />
-                  MACHINE LEARNING.
-                  <br />
-                  <span className="text-[#777777]">
-                    CONTINUOUS LEARNING.
-                  </span>
-                </p>
-              </div>
-
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* FOOTER */}
-      <footer className="border-t border-white/10 bg-[#111111] px-6 py-8 lg:px-12">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-5 sm:flex-row">
-
-          <a
-            href="#"
-            className="text-2xl font-black tracking-tighter text-white"
-          >
-            A<span className="text-[#f4d629]">.</span>S
-          </a>
-
-          <p className="text-center text-xs text-[#777777]">
-            DESIGNED & BUILT BY ASEP © 2026
-          </p>
-
-          <a
-            href="#"
-            className="text-xs font-bold tracking-widest text-[#f4d629] transition-colors hover:text-white"
-          >
-            BACK TO TOP ↑
-          </a>
-
-        </div>
-      </footer>
-
-    </main>
+    </header>
   )
 }
 
-export default App
+function Hero({ followers }) {
+  const ref = useRef(null)
+  const move = (e) => {
+    const el = ref.current
+    if (!el) return
+    const r = el.getBoundingClientRect()
+    el.style.setProperty('--x', `${e.clientX - r.left}px`)
+    el.style.setProperty('--y', `${e.clientY - r.top}px`)
+    el.dataset.lit = '1'
+  }
+  const leave = () => ref.current && delete ref.current.dataset.lit
+  return (
+    <section id="top" onMouseMove={move} onMouseLeave={leave} className="relative flex min-h-screen flex-col justify-center px-6 pb-16 pt-32 lg:px-10">
+      <div className="absolute inset-x-6 top-4 flex justify-between font-mono text-[11px] uppercase tracking-[.25em] text-white/50 lg:inset-x-10">
+        <span>A portfolio in five chapters</span><span>Est. 2026</span>
+      </div>
+      <div className="mx-auto grid w-full max-w-7xl items-center gap-12 lg:grid-cols-2">
+        <div>
+          <h1 className="font-display text-[clamp(8rem,22vw,19rem)] uppercase leading-[.85]">Asep</h1>
+          <p className="mt-6 max-w-xl font-serif text-3xl italic leading-tight">
+            Informatics Student / Developer. Building useful digital experiences across Web Development, Machine Learning, and IoT.
+          </p>
+          <p className="mt-10 font-mono text-xs font-bold uppercase tracking-[.25em] text-gold">Move the torch. Find the subject.</p>
+        </div>
+        <div className="relative mx-auto w-full max-w-[500px]">
+          <div ref={ref} className="torch relative aspect-square overflow-hidden rounded-full bg-[#0c0c0c]">
+            <img src="/images/profile.jpg" alt="Portrait of Asep Saepullah" className="absolute inset-0 size-full object-cover opacity-20 grayscale" />
+            <div className="torch-photo absolute inset-0">
+              <img src="/images/profile.jpg" alt="" className="duo size-full object-cover" />
+            </div>
+          </div>
+          <div className="absolute -right-3 -top-8 w-44 -rotate-3 text-center text-crimson sm:-right-10">
+            <svg viewBox="0 0 200 130" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" className="absolute inset-0 size-full">
+              <path d="M32 66C26 28 120 8 172 30c30 14 18 58-22 72C100 120 30 108 24 74" />
+            </svg>
+            <p className="relative pt-7 font-display text-6xl leading-none text-white">{followers}</p>
+            <p className="relative font-serif italic leading-none">people following along</p>
+          </div>
+          <div className="absolute -bottom-3 left-0 -rotate-6 bg-gold px-6 py-3 font-mono text-xs font-bold uppercase tracking-widest text-black">
+            React + Tailwind — current stack
+          </div>
+        </div>
+      </div>
+      <p className="absolute inset-x-0 bottom-6 text-center font-mono text-[11px] uppercase tracking-[.3em] text-white/50">↓ Five chapters below</p>
+    </section>
+  )
+}
+
+function Subject({ repoCount }) {
+  const rows = [
+    ['Studying', 'Informatics'],
+    ['Focus', 'Web Development'],
+    ['Exploring', 'Machine Learning, IoT'],
+    ['On GitHub', `@${USER}`],
+    ['Status', 'Open to learn, build & collaborate'],
+  ]
+  return (
+    <section id="subject" className="reveal bg-[#101010] px-6 py-28 lg:px-10">
+      <div className="mx-auto max-w-7xl">
+        <Chapter n="01" label="The subject" aside="who, exactly" />
+        <div className="grid gap-14 lg:grid-cols-[minmax(0,420px)_1fr]">
+          <figure>
+            <div className="bg-[#e0a200]"><img src="/images/profile.jpg" alt="Asep Saepullah" className="duo aspect-[4/5] w-full object-cover" /></div>
+            <figcaption className="mt-3 font-mono text-[11px] uppercase tracking-[.25em] text-white/50">Fig. 02 — Asep Saepullah</figcaption>
+          </figure>
+          <div>
+            <p className="font-serif text-4xl leading-tight sm:text-5xl">
+              Asep, an Informatics student with a strong interest in technology and{' '}
+              <mark className="bg-gold px-1 text-black">software development</mark>. {repoCount} public repositories so far, and the next one is already open.
+            </p>
+            <dl className="mt-12 border-t border-white/15">
+              {rows.map(([k, v]) => (
+                <div key={k} className="grid grid-cols-[9rem_1fr] border-b border-white/15 py-4">
+                  <dt className="font-mono text-xs uppercase tracking-[.25em] text-white/50">{k}</dt>
+                  <dd>{v}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function CaseFiles({ repos }) {
+  return (
+    <section id="case-files" className="px-6 py-28 lg:px-10">
+      <div className="mx-auto max-w-7xl">
+        <Chapter n="02" label="Case files" aside="what I've shipped" />
+        {PROJECTS.map((p, i) => {
+          const g = repos.find((r) => r.name === p.repo)
+          const stats = [
+            [g ? g.stargazers_count : '—', 'Stars'],
+            [g ? g.forks_count : '—', 'Forks'],
+            [g?.language || '—', 'Language'],
+            [`#${i + 1}`, 'On the shelf'],
+          ]
+          return (
+            <article key={p.repo} className="reveal border-t border-white/15 py-14">
+              <div className="grid gap-10 lg:grid-cols-2">
+                <div>
+                  <p className="font-display text-3xl text-gold">02.{i + 1}</p>
+                  <h3 className="font-display text-6xl uppercase leading-none sm:text-7xl">{p.title}</h3>
+                  <p className="mt-5 max-w-md text-white/70">{p.desc}</p>
+                  <div className="mt-8 flex flex-wrap gap-x-8 gap-y-3 font-mono text-xs font-bold uppercase tracking-widest">
+                    <a href={p.live || `${GITHUB}/${p.repo}`} target="_blank" rel="noreferrer" className="border-b-2 border-gold pb-1">
+                      Open the file →
+                    </a>
+                    <a href={`${GITHUB}/${p.repo}`} target="_blank" rel="noreferrer" className="pb-1 text-white/60 hover:text-gold">
+                      Source code ↗
+                    </a>
+                  </div>
+                </div>
+                <dl className="grid grid-cols-2 self-start">
+                  {stats.map(([v, k], j) => (
+                    <div key={k} className={`border-white/15 p-6 ${j % 2 ? 'border-l' : ''} ${j > 1 ? 'border-t' : ''}`}>
+                      <dt className="font-display text-5xl leading-none text-gold">{v}</dt>
+                      <dd className="mt-2 font-mono text-[11px] uppercase tracking-[.25em] text-white/50">{k}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+              <div className="mt-14 grid items-center gap-10 lg:grid-cols-[1fr_auto]">
+                <div className="relative flex flex-wrap items-center gap-3 lg:flex-nowrap lg:justify-between">
+                  <span className="absolute inset-x-0 top-1/2 hidden border-t-2 border-dashed border-gold lg:block" />
+                  {p.stack.map((s, j) => (
+                    <span
+                      key={s}
+                      className={`relative border px-4 py-3 font-mono text-xs font-bold uppercase ${
+                        j === p.stack.length - 1 ? 'border-gold bg-gold text-black' : 'border-white/40 bg-ink'
+                      }`}
+                    >
+                      {s}
+                    </span>
+                  ))}
+                </div>
+                <img
+                  src={p.img}
+                  alt={`${p.title} screenshot`}
+                  loading="lazy"
+                  className={`w-full max-w-sm border-8 border-paper shadow-2xl ${i % 2 ? '-rotate-2' : 'rotate-2'}`}
+                />
+              </div>
+            </article>
+          )
+        })}
+      </div>
+    </section>
+  )
+}
+
+function Toolkit() {
+  return (
+    <section id="toolkit" className="reveal px-6 pb-28 pt-12 lg:px-10">
+      <div className="mx-auto max-w-7xl">
+        <Chapter n="03" label="Toolkit" aside="what's on the bench" />
+        <h2 className="font-display text-7xl uppercase leading-none sm:text-8xl">
+          The <span className="font-serif normal-case italic">toolkit</span>
+        </h2>
+        <div className="mt-12 flex flex-wrap gap-4">
+          {TOOLKIT.map(([name, status], i) => (
+            <div key={name} className={`border border-white/10 bg-[#1a1a1a] px-5 py-4 transition-colors hover:border-gold ${TILT[i % 4]}`}>
+              <p className="font-mono text-sm font-bold">{name}</p>
+              <p className="mt-1 font-mono text-[11px] uppercase tracking-widest text-white/50">{status}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function Record({ repos, user }) {
+  const list = repos.filter((r) => !r.fork).slice(0, 5)
+  const rows = list.length
+    ? list.map((r) => ({ name: r.name, stars: r.stargazers_count, desc: r.description || r.language || 'Repository' }))
+    : PROJECTS.map((p) => ({ name: p.repo, stars: 0, desc: p.stack.join(' · ') }))
+  return (
+    <section id="record" className="reveal bg-gold px-6 py-28 text-black lg:px-10">
+      <div className="mx-auto max-w-7xl">
+        <Chapter n="04" label="The record" aside="open on GitHub" accent="text-black" muted="text-black/60" />
+        <div className="grid gap-14 lg:grid-cols-2">
+          <ol className="relative border-l-2 border-black pl-10">
+            {rows.map((r) => (
+              <li key={r.name} className="relative mb-9">
+                <span className="absolute -left-[3.15rem] top-2 size-4 rounded-full border-2 border-black bg-gold" />
+                <p className="font-mono text-xs font-bold">★ {r.stars}</p>
+                <a href={`${GITHUB}/${r.name}`} target="_blank" rel="noreferrer" className="font-display text-4xl uppercase leading-tight hover:underline">
+                  {r.name.replace(/-/g, ' ')}
+                </a>
+                <p className="text-black/70">{r.desc}</p>
+              </li>
+            ))}
+          </ol>
+          <dl className="grid grid-cols-2 self-start border-b-2 border-black">
+            {[[user?.followers ?? 9, 'Followers'], [user?.public_repos ?? 15, 'Repositories']].map(([v, k], i) => (
+              <div key={k} className={`py-6 ${i ? 'border-l-2 border-black pl-6' : ''}`}>
+                <dt className="font-display text-7xl leading-none">{v}</dt>
+                <dd className="mt-2 font-mono text-[11px] font-bold uppercase tracking-[.25em]">{k}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function Ask() {
+  const channels = [
+    ['GitHub', GITHUB, `github.com/${USER}`],
+    ['LinkedIn', LINKEDIN, 'linkedin.com/in/asep-saepullah-9a0382388'],
+    ['Email', `mailto:${EMAIL}`, EMAIL],
+  ]
+  return (
+    <section id="ask" className="bg-paper px-6 py-28 text-ink lg:px-10">
+      <div className="mx-auto max-w-7xl">
+        <Chapter n="05" label="The ask" aside="your move" accent="text-ink" muted="text-ink/60" />
+        <h2 className="text-center font-display text-[clamp(3.5rem,11vw,9rem)] uppercase leading-[.9]">
+          Pull me into <span className="font-serif normal-case italic text-crimson">something</span> worth building
+        </h2>
+        <div className="mt-16 flex items-start justify-center gap-10">
+          <a href={`mailto:${EMAIL}`} aria-label="Hire Asep by email" className="pull block">
+            <svg viewBox="0 0 120 120" className="mx-auto h-28 w-24" fill="none" stroke="currentColor" strokeWidth="3">
+              <path d="M60 0v20M60 20C30 40 26 84 28 120M60 20c30 20 34 64 32 100" />
+            </svg>
+            <span className="-mt-1 block rounded-full bg-gold px-12 py-6 font-display text-4xl uppercase shadow-[0_8px_0_#0d0d0d]">Hire me</span>
+          </a>
+          <p className="mt-24 font-display text-7xl uppercase leading-none sm:text-8xl">
+            <span className="font-serif normal-case italic">let's </span>
+            <span className="text-crimson">Talk</span>
+          </p>
+        </div>
+        <p className="mt-20 text-center font-mono text-xs uppercase tracking-[.3em] text-ink/60">Deal. Pick a channel:</p>
+        <div className="mt-6 flex flex-wrap justify-center gap-3">
+          {channels.map(([t, h]) => (
+            <a key={t} href={h} target={t === 'Email' ? undefined : '_blank'} rel="noreferrer" className="rounded-full bg-ink px-8 py-4 font-bold text-white transition-colors hover:bg-crimson">
+              {t}
+            </a>
+          ))}
+        </div>
+        <div className="mt-24 grid gap-6 border-t border-ink/20 pt-10 md:grid-cols-[1fr_2fr]">
+          <h3 className="font-display text-4xl uppercase">Prefer it plain</h3>
+          <dl>
+            {channels.map(([t, h, text]) => (
+              <div key={t} className="grid grid-cols-[7rem_1fr] border-b border-ink/20 py-3">
+                <dt className="font-mono text-xs uppercase tracking-[.25em] text-ink/60">{t}</dt>
+                <dd><a href={h} className="hover:text-crimson">{text}</a></dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+export default function App() {
+  const { user, repos } = useGithub()
+
+  useEffect(() => {
+    const els = document.querySelectorAll('.reveal')
+    document.documentElement.classList.add('js-motion')
+    if (!('IntersectionObserver' in window)) return els.forEach((e) => e.classList.add('is-visible'))
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((e) => e.isIntersecting && (e.target.classList.add('is-visible'), io.unobserve(e.target))),
+      { threshold: 0.1 }
+    )
+    els.forEach((e) => io.observe(e))
+    return () => io.disconnect()
+  }, [])
+
+  return (
+    <main className="min-h-screen bg-ink text-[#f5f2e8]">
+      <Nav />
+      <Hero followers={user?.followers ?? 9} />
+      <Subject repoCount={user?.public_repos ?? 15} />
+      <CaseFiles repos={repos} />
+      <Toolkit />
+      <Record repos={repos} user={user} />
+      <Ask />
+      <footer className="flex flex-col items-center justify-between gap-4 border-t border-white/10 px-6 py-8 text-xs text-white/50 sm:flex-row lg:px-10">
+        <a href="#top" className="font-display text-2xl text-white">A<span className="text-gold">•</span>S</a>
+        <p>DESIGNED & BUILT BY ASEP © 2026</p>
+        <a href="#top" className="font-mono font-bold tracking-widest text-gold">BACK TO TOP ↑</a>
+      </footer>
+    </main>
+  )
+}

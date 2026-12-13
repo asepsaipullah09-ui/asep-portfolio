@@ -1,75 +1,93 @@
 @import "tailwindcss";
 
-/* GLOBAL SETTINGS */
+@theme {
+  --font-display: "Anton", Impact, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-mono: "Space Mono", ui-monospace, monospace;
+  --font-sans: "Hanken Grotesk", system-ui, sans-serif;
+  --color-gold: #f4d629;
+  --color-ink: #0d0d0d;
+  --color-paper: #f2efe4;
+  --color-crimson: #d9132f;
+}
+
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 1.5rem;
+  background: #0d0d0d;
 }
 
 body {
   margin: 0;
-  min-width: 320px;
-  background: #111111;
+  font-family: var(--font-sans);
+  background: #0d0d0d;
+  color: #f5f2e8;
+  -webkit-font-smoothing: antialiased;
 }
 
 ::selection {
   background: #f4d629;
-  color: #111111;
+  color: #000;
 }
 
-/* HERO ANIMATIONS */
-@keyframes fadeUp {
-  from {
-    opacity: 0;
-    transform: translateY(30px);
-  }
+summary::-webkit-details-marker {
+  display: none;
+}
 
-  to {
+/* Torch: photo appears around the cursor */
+.torch {
+  --x: 50%;
+  --y: 35%;
+}
+
+.torch-photo {
+  background: #f4d629;
+  opacity: 0;
+  transition: opacity 0.5s;
+  -webkit-mask-image: radial-gradient(circle 200px at var(--x) var(--y), #000 0%, rgb(0 0 0 / 0.55) 55%, transparent 100%);
+  mask-image: radial-gradient(circle 200px at var(--x) var(--y), #000 0%, rgb(0 0 0 / 0.55) 55%, transparent 100%);
+}
+
+.torch[data-lit="1"] .torch-photo {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .torch-photo {
     opacity: 1;
-    transform: translateY(0);
+    -webkit-mask-image: none;
+    mask-image: none;
   }
 }
 
-@keyframes fadeDown {
-  from {
-    opacity: 0;
-    transform: translateY(-20px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+.duo {
+  filter: grayscale(1) contrast(1.15) brightness(1.1);
+  mix-blend-mode: multiply;
 }
 
-.animate-fade-up {
-  animation: fadeUp 0.9s ease-out both;
+/* Pulling hire-me button */
+.pull {
+  transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1);
+  transform-origin: top center;
 }
 
-.animate-fade-down {
-  animation: fadeDown 0.7s ease-out both;
+.pull:hover {
+  transform: translateY(14px) rotate(-2deg);
 }
 
-/* SCROLL REVEAL */
-.reveal-on-scroll {
+/* Scroll reveal */
+.js-motion .reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s ease;
+}
+
+.js-motion .reveal.is-visible {
   opacity: 1;
   transform: none;
 }
 
-.js-motion .reveal-on-scroll {
-  opacity: 0;
-  transform: translateY(28px);
-  transition:
-    opacity 0.75s ease,
-    transform 0.75s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-
-.js-motion .reveal-on-scroll.is-visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* ACCESSIBILITY */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -81,10 +99,19 @@ body {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
   }
 
-  .js-motion .reveal-on-scroll {
+  .js-motion .reveal {
     opacity: 1;
     transform: none;
+  }
+
+  .pull:hover {
+    transform: none;
+  }
+
+  .torch-photo {
+    opacity: 1;
   }
 }
