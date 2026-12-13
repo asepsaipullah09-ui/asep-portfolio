@@ -1,16 +1,104 @@
-# React + Vite
+# Asep Saepullah — Personal Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A personal portfolio website showcasing my journey,
+projects, and interests in technology.
 
-Currently, two official plugins are available:
+**Live Website:** https://asep-portfolio-fawn.vercel.app/
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## About
 
-## React Compiler
+I'm an Informatics student interested in building
+digital experiences and exploring modern technology.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+My current learning interests include:
 
-## Expanding the ESLint configuration
+- Web Development
+- Machine Learning
+- Internet of Things (IoT)
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Featured Projects
+
+### 1. Smart Soil Monitoring System
+
+An IoT-based soil monitoring prototype using ESP32.
+
+Technologies:
+- ESP32
+- Wokwi
+- ThingSpeak
+- Soil sensors
+
+### 2. Finance Tracker
+
+A personal finance web application project focused
+on financial activity management.
+
+Technologies:
+- Next.js
+- Tailwind CSS
+- Firebase (planned)
+
+### 3. Machine Learning Journey
+
+A repository documenting my learning progress
+in Python and Machine Learning.
+
+Technologies:
+- Python
+- Jupyter Notebook
+- GitHub
+
+## Tech Stack
+
+- React
+- Vite
+- Tailwind CSS
+- JavaScript
+- Git & GitHub
+
+## Getting Started
+
+Clone the repository:
+
+```bash
+git clone https://github.com/asepsaipullah09-ui/asep-portfolio.git
+```
+
+Enter the project directory:
+
+```bash
+cd asep-portfolio
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Start development server:
+
+```bash
+npm run dev
+```
+
+Build for production:
+
+```bash
+npm run build
+```
+
+## Deployment
+
+This portfolio is deployed using Vercel.
+
+Every update pushed to the main branch
+can trigger a new production deployment.
+
+## Contact
+
+GitHub:
+https://github.com/asepsaipullah09-ui
+
+Portfolio:
+https://asep-portfolio-fawn.vercel.app/
