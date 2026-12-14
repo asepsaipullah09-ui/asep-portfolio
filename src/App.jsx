@@ -224,43 +224,86 @@ const Chapter = ({ n, label, aside, accent = 'text-gold', muted = 'text-white/50
 
 function Nav() {
   const [pill, setPill] = useState(false)
+  const [activeSection, setActiveSection] = useState('')
+  const [scrollProgress, setScrollProgress] = useState(0)
+
   useEffect(() => {
-    const on = () => setPill(window.scrollY > 40)
+    const on = () => {
+      setPill(window.scrollY > 40)
+
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight
+      setScrollProgress(scrollable > 0 ? Math.min(100, (window.scrollY / scrollable) * 100) : 0)
+
+      const current = [...NAV].reverse().find(([, href]) => {
+        const section = document.querySelector(href)
+        return section && section.getBoundingClientRect().top <= 180
+      })
+      setActiveSection(current?.[1] || '')
+    }
+
     on()
     window.addEventListener('scroll', on, { passive: true })
-    return () => window.removeEventListener('scroll', on)
+    window.addEventListener('resize', on)
+    return () => {
+      window.removeEventListener('scroll', on)
+      window.removeEventListener('resize', on)
+    }
   }, [])
+
   const link = 'flex items-center gap-2 text-sm font-medium text-white/80 transition-colors hover:text-gold'
   const dot = <i className="size-1.5 rounded-full bg-gold" />
   const closeMenu = (event) => event.currentTarget.closest('details')?.removeAttribute('open')
   return (
-    <header className="fixed inset-x-0 top-0 z-50 px-3 sm:px-6">
-      <nav
-        className={`mx-auto flex max-w-7xl items-center justify-between rounded-full border px-3 py-2.5 transition-all duration-300 sm:px-5 sm:py-3 ${
-          pill ? 'mt-3 border-white/10 bg-ink/70 backdrop-blur-md' : 'mt-10 border-transparent'
-        }`}
-      >
-        <a href="#top" className="font-display text-3xl leading-none tracking-wide">
-          A<span className="text-gold">•</span>S
-        </a>
-        <div className="flex items-center gap-8">
-          {NAV.map(([t, h]) => (
-            <a key={h} href={h} className={`${link} hidden md:flex`}>{dot}{t}</a>
-          ))}
-          <details className="relative md:hidden">
-            <summary className="cursor-pointer list-none font-mono text-xs font-bold tracking-widest">MENU +</summary>
-            <div className="absolute right-0 top-full mt-4 flex min-w-44 flex-col gap-4 rounded-2xl border border-white/10 bg-ink/95 p-5">
-              {NAV.map(([t, h]) => (
-                <a key={h} href={h} onClick={closeMenu} className={link}>{dot}{t}</a>
-              ))}
-            </div>
-          </details>
-          <a href="#ask" className="flex items-center gap-2 rounded-full bg-gold px-3 py-2 text-xs font-bold text-black sm:px-5 sm:py-2.5 sm:text-sm">
-            <i className="size-1.5 rounded-full bg-black" />Hire me
+    <>
+      <div className="fixed inset-x-0 top-0 z-[60] h-1 bg-white/10" aria-hidden="true">
+        <div
+          className="h-full bg-gold transition-[width] duration-150 ease-out"
+          style={{ width: `${scrollProgress}%` }}
+        />
+      </div>
+      <header className="fixed inset-x-0 top-0 z-50 px-3 sm:px-6">
+        <nav
+          className={`mx-auto flex max-w-7xl items-center justify-between rounded-full border px-3 py-2.5 transition-all duration-300 sm:px-5 sm:py-3 ${
+            pill ? 'mt-3 border-white/10 bg-ink/70 backdrop-blur-md' : 'mt-10 border-transparent'
+          }`}
+        >
+          <a href="#top" className="font-display text-3xl leading-none tracking-wide">
+            A<span className="text-gold">•</span>S
           </a>
-        </div>
-      </nav>
-    </header>
+          <div className="flex items-center gap-8">
+            {NAV.map(([t, h]) => (
+              <a
+                key={h}
+                href={h}
+                aria-current={activeSection === h ? 'location' : undefined}
+                className={`${link} hidden md:flex ${activeSection === h ? 'text-gold' : ''}`}
+              >
+                {dot}{t}
+              </a>
+            ))}
+            <details className="relative md:hidden">
+              <summary className="cursor-pointer list-none font-mono text-xs font-bold tracking-widest">MENU +</summary>
+              <div className="absolute right-0 top-full mt-4 flex min-w-44 flex-col gap-4 rounded-2xl border border-white/10 bg-ink/95 p-5">
+                {NAV.map(([t, h]) => (
+                  <a
+                    key={h}
+                    href={h}
+                    onClick={closeMenu}
+                    aria-current={activeSection === h ? 'location' : undefined}
+                    className={`${link} ${activeSection === h ? 'text-gold' : ''}`}
+                  >
+                    {dot}{t}
+                  </a>
+                ))}
+              </div>
+            </details>
+            <a href="#ask" className="flex items-center gap-2 rounded-full bg-gold px-3 py-2 text-xs font-bold text-black sm:px-5 sm:py-2.5 sm:text-sm">
+              <i className="size-1.5 rounded-full bg-black" />Hire me
+            </a>
+          </div>
+        </nav>
+      </header>
+    </>
   )
 }
 
@@ -511,12 +554,23 @@ function CaseFiles({ repos }) {
                     </span>
                   ))}
                 </div>
-                <img
-                  src={p.img}
-                  alt={`${p.title} screenshot`}
-                  loading="lazy"
-                  className={`w-full max-w-sm border-8 border-paper shadow-2xl ${i % 2 ? '-rotate-2' : 'rotate-2'}`}
-                />
+                <a
+                  href={p.live || `${GITHUB}/${p.repo}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={`Open ${p.title}`}
+                  className={`group relative block w-full max-w-sm overflow-hidden border-8 border-paper shadow-2xl ${i % 2 ? '-rotate-2' : 'rotate-2'}`}
+                >
+                  <img
+                    src={p.img}
+                    alt={`${p.title} screenshot`}
+                    loading="lazy"
+                    className="w-full transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                  />
+                  <span className="absolute inset-0 flex items-end bg-gradient-to-t from-ink/80 via-transparent to-transparent p-5 font-mono text-xs font-bold uppercase tracking-widest text-white opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
+                    Open project ↗
+                  </span>
+                </a>
               </div>
             </article>
           )
@@ -536,7 +590,11 @@ function Toolkit() {
         </h2>
         <div className="mt-12 flex flex-wrap gap-4">
           {TOOLKIT.map(([name, status], i) => (
-            <div key={name} className={`flex items-center gap-4 border border-white/10 bg-[#1a1a1a] px-5 py-4 transition-colors hover:border-gold ${TILT[i % 4]}`}>
+            <div
+              key={name}
+              style={{ '--reveal-delay': `${i * 70}ms` }}
+              className={`toolkit-card flex items-center gap-4 border border-white/10 bg-[#1a1a1a] px-5 py-4 transition-colors hover:border-gold ${TILT[i % 4]}`}
+            >
               <ToolIcon name={name} />
               <div>
                 <p className="font-mono text-sm font-bold">{name}</p>
