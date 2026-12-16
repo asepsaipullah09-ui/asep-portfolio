@@ -127,6 +127,7 @@ details[open] .mobile-menu {
 }
 
 .hero-name {
+  font-size: clamp(3.5rem, 13vw, 12rem);
   text-shadow: 0 0 42px rgb(255 255 255 / 0.08);
 }
 
@@ -146,14 +147,14 @@ details[open] .mobile-menu {
 .hero-surname {
   position: absolute;
   top: 50%;
-  left: 50%;
+  left: 0;
   width: max-content;
   font-family: var(--font-display);
-  font-size: clamp(5.5rem, 22vw, 19rem);
+  font-size: clamp(3.5rem, 13vw, 12rem);
   line-height: 0.85;
   letter-spacing: 0;
   white-space: nowrap;
-  translate: -50% -50%;
+  translate: 0 -50%;
   transform: translate3d(var(--hero-x-reverse), var(--hero-y-reverse), 0);
   transition: transform 0.45s ease-out;
 }

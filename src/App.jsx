@@ -566,7 +566,7 @@ function Hero({ followers }) {
               <span className="hero-surname hero-surname-reveal">SAEPULLAH</span>
               <span className="hero-surname-glow" />
             </div>
-            <h1 className="hero-name relative z-10 font-display text-[clamp(5.5rem,22vw,19rem)] uppercase leading-[.85]">ASEP</h1>
+            <h1 className="hero-name relative z-10 font-display uppercase leading-[.85]">ASEP</h1>
           </div>
           <p className="mt-6 max-w-xl font-serif text-2xl italic leading-tight sm:text-3xl">
             Informatics Student / Developer. Building useful digital experiences across Web Development, Machine Learning, and IoT.
