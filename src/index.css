@@ -127,7 +127,7 @@ details[open] .mobile-menu {
 }
 
 .hero-name {
-  font-size: clamp(3.5rem, 13vw, 12rem);
+  font-size: clamp(4rem, 15vw, 13rem);
   text-shadow: 0 0 42px rgb(255 255 255 / 0.08);
 }
 
@@ -150,7 +150,7 @@ details[open] .mobile-menu {
   left: 0;
   width: max-content;
   font-family: var(--font-display);
-  font-size: clamp(3.5rem, 13vw, 12rem);
+  font-size: clamp(4rem, 15vw, 13rem);
   line-height: 0.85;
   letter-spacing: 0;
   white-space: nowrap;
@@ -310,14 +310,6 @@ details[open] .mobile-menu {
 
 .torch[data-lit="1"] .torch-photo {
   opacity: 1;
-}
-
-@media (hover: none) {
-  .torch-photo {
-    opacity: 1;
-    -webkit-mask-image: none;
-    mask-image: none;
-  }
 }
 
 @media (hover: hover) {
@@ -595,8 +587,8 @@ details[open] .mobile-menu {
     display: none;
   }
 
-  .hero-surname-reveal,
-  .hero-surname-glow {
-    opacity: 0;
+  .hero-name-wrap,
+  .torch {
+    touch-action: none;
   }
 }

@@ -490,8 +490,8 @@ function Hero({ followers }) {
     if (torchRef.current && heroRef.current) {
       const heroRect = heroRef.current.getBoundingClientRect()
       const torchRect = torchRef.current.getBoundingClientRect()
-      torchRef.current.style.setProperty('--x', `${spotlightCurrent.x - (torchRect.left - heroRect.left)}px`)
-      torchRef.current.style.setProperty('--y', `${spotlightCurrent.y - (torchRect.top - heroRect.top)}px`)
+      torchRef.current.style.setProperty('--x', `${cursorCurrent.x - (torchRect.left - heroRect.left)}px`)
+      torchRef.current.style.setProperty('--y', `${cursorCurrent.y - (torchRect.top - heroRect.top)}px`)
       torchRef.current.dataset.lit = '1'
     }
     if (cursorRef.current) {
@@ -502,7 +502,6 @@ function Hero({ followers }) {
   }
 
   const spotlightMove = (event) => {
-    if (event.pointerType === 'touch' || !window.matchMedia('(hover: hover)').matches) return
     const heroRect = event.currentTarget.getBoundingClientRect()
     const stageRect = spotlightRef.current?.getBoundingClientRect()
     cursorTargetRef.current = {
@@ -552,8 +551,11 @@ function Hero({ followers }) {
       hero.style.setProperty('--hero-y-reverse', '0px')
     }
   }
+  const endTouch = (event) => {
+    if (event.pointerType === 'touch') leave()
+  }
   return (
-    <section ref={heroRef} id="top" onPointerMove={move} onPointerLeave={leave} className="hero-section relative flex min-h-screen flex-col justify-center px-6 pb-16 pt-32 lg:px-10">
+    <section ref={heroRef} id="top" onPointerMove={move} onPointerLeave={leave} onPointerUp={endTouch} onPointerCancel={endTouch} className="hero-section relative flex min-h-screen flex-col justify-center px-6 pb-16 pt-32 lg:px-10">
       <div className="absolute inset-x-6 top-4 flex justify-between gap-4 font-mono text-[9px] uppercase tracking-[.18em] text-white/50 sm:text-[11px] sm:tracking-[.25em] lg:inset-x-10">
         <span>A portfolio in five chapters</span><span>Est. 2026</span>
       </div>
