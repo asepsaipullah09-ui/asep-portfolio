@@ -557,15 +557,17 @@ function Hero({ followers }) {
       <div className="absolute inset-x-6 top-4 flex justify-between gap-4 font-mono text-[9px] uppercase tracking-[.18em] text-white/50 sm:text-[11px] sm:tracking-[.25em] lg:inset-x-10">
         <span>A portfolio in five chapters</span><span>Est. 2026</span>
       </div>
-      <div ref={spotlightRef} className="hero-surname-stage" data-active="0" aria-hidden="true">
-        <span className="hero-surname hero-surname-outline">SAEPULLAH</span>
-        <span className="hero-surname hero-surname-reveal">SAEPULLAH</span>
-        <span className="hero-surname-glow" />
-      </div>
       <span ref={cursorRef} className="hero-custom-cursor" data-active="0" aria-hidden="true" />
       <div className="mx-auto grid w-full max-w-7xl items-center gap-12 lg:grid-cols-2">
         <div className="hero-copy spotlight-zone relative isolate">
-          <h1 className="hero-name relative z-10 font-display text-[clamp(5.5rem,22vw,19rem)] uppercase leading-[.85]">ASEP</h1>
+          <div className="hero-name-wrap relative w-fit">
+            <div ref={spotlightRef} className="hero-surname-stage" data-active="0" aria-hidden="true">
+              <span className="hero-surname hero-surname-outline">SAEPULLAH</span>
+              <span className="hero-surname hero-surname-reveal">SAEPULLAH</span>
+              <span className="hero-surname-glow" />
+            </div>
+            <h1 className="hero-name relative z-10 font-display text-[clamp(5.5rem,22vw,19rem)] uppercase leading-[.85]">ASEP</h1>
+          </div>
           <p className="mt-6 max-w-xl font-serif text-2xl italic leading-tight sm:text-3xl">
             Informatics Student / Developer. Building useful digital experiences across Web Development, Machine Learning, and IoT.
           </p>

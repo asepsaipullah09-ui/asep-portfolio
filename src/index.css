@@ -139,9 +139,13 @@ details[open] .mobile-menu {
   pointer-events: none;
 }
 
+.hero-name-wrap {
+  isolation: isolate;
+}
+
 .hero-surname {
   position: absolute;
-  top: 75%;
+  top: 50%;
   left: 50%;
   width: max-content;
   font-family: var(--font-display);
