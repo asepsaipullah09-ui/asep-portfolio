@@ -142,8 +142,9 @@ function ToolIcon({ name }) {
   if (name === 'Visual Studio Code') {
     return (
       <svg viewBox="0 0 48 48" aria-hidden="true" className={shared}>
-        <path fill="#0A0A0A" d="M38 4 21 18 10 10 4 13l11 11L4 35l6 3 11-8 17 14 6-3V7z" />
-        <path fill="#FFFFFF" d="m38 13-10 11 10 11z" />
+        <path fill="#007ACC" d="m35.5 2-17.3 16L8.5 10 2 13v22l6.5 3 9.7-8 17.3 16L46 41V7z" />
+        <path fill="#0A0A0A" d="M34 12 24 24l10 12z" />
+        <path fill="#3BA9F2" d="m34 12 8 4v16l-8 4z" />
       </svg>
     )
   }
