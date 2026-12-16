@@ -810,13 +810,13 @@ function PullMeIn({ href, label }) {
 
     if (ropeRef.current) {
       const stretch = Math.max(0, Math.min(1, (Math.abs(x) + Math.abs(y)) / 180))
-      const controlX = 60 + x * 0.25
+      const controlX = 80 + x * 0.25
       const controlY = 42 + y * 0.18
-      const endX = 60 + x
+      const endX = 80 + x
       const endY = 120 + y
       ropeRef.current.setAttribute(
         'd',
-        `M60 0 C${controlX} ${controlY}, ${60 + x * 0.12} ${82 + y * 0.22}, ${endX} ${endY}`
+        `M80 9 C${controlX} ${controlY}, ${80 + x * 0.12} ${82 + y * 0.22}, ${endX} ${endY}`
       )
       ropeRef.current.style.strokeWidth = `${3 + stretch * 2}`
     }
@@ -905,11 +905,16 @@ function PullMeIn({ href, label }) {
       >
         <path
           ref={ropeRef}
-          d="M60 0 C60 40, 60 82, 60 120"
+          d="M80 9 C80 40, 80 82, 80 120"
           stroke="currentColor"
           strokeWidth="3"
           strokeLinecap="round"
         />
+        <g className="suction-cup">
+          <ellipse cx="80" cy="0" rx="13" ry="9" fill="#F3EFE5" stroke="currentColor" strokeWidth="3" />
+          <ellipse cx="80" cy="0" rx="7" ry="4" fill="none" stroke="currentColor" strokeWidth="1.5" opacity=".5" />
+          <circle cx="80" cy="8" r="3" fill="#FFC900" stroke="currentColor" strokeWidth="2" />
+        </g>
       </svg>
       <a
         ref={ref}
