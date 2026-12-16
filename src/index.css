@@ -159,6 +159,13 @@ details[open] .mobile-menu {
   transition: transform 0.45s ease-out;
 }
 
+@media (max-width: 640px) {
+  .hero-name,
+  .hero-surname {
+    font-size: clamp(4.25rem, 18vw, 7rem);
+  }
+}
+
 .hero-surname-outline {
   opacity: 0;
   color: transparent;
