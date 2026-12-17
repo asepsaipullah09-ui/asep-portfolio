@@ -2,59 +2,13 @@ import { useEffect, useRef, useState } from 'react'
 
 export default function MusicPlayer() {
   const audioRef = useRef(null)
-  const buttonRef = useRef(null)
-  const manuallyStoppedRef = useRef(false)
   const [isPlaying, setIsPlaying] = useState(false)
 
   useEffect(() => {
     const audio = audioRef.current
     if (!audio) return
 
-    let cancelled = false
-    audio.muted = false
-
-    const cleanupListeners = () => {
-      document.removeEventListener('pointerdown', unlockAudio)
-      document.removeEventListener('keydown', unlockAudio)
-    }
-
-    const unlockAudio = async (event) => {
-      cleanupListeners()
-      if (cancelled || manuallyStoppedRef.current) return
-      if (event?.target instanceof Node && buttonRef.current?.contains(event.target)) return
-
-      audio.muted = false
-      try {
-        await audio.play()
-        if (!cancelled) {
-          setIsPlaying(true)
-        }
-      } catch (playError) {
-        if (!cancelled) {
-          console.error('Unable to play the background music.', playError)
-        }
-      }
-    }
-
-    audio.play()
-      .then(() => {
-        if (!cancelled) {
-          setIsPlaying(true)
-        }
-      })
-      .catch(() => {
-        if (!cancelled) {
-          setIsPlaying(false)
-          document.addEventListener('pointerdown', unlockAudio, { once: true })
-          document.addEventListener('keydown', unlockAudio, { once: true })
-        }
-      })
-
-    return () => {
-      cancelled = true
-      cleanupListeners()
-      audio.pause()
-    }
+    return () => audio.pause()
   }, [])
 
   const toggleMusic = async () => {
@@ -62,15 +16,12 @@ export default function MusicPlayer() {
     if (!audio) return
 
     if (isPlaying) {
-      manuallyStoppedRef.current = true
       audio.pause()
       setIsPlaying(false)
       return
     }
 
-    manuallyStoppedRef.current = false
     try {
-      audio.muted = false
       await audio.play()
       setIsPlaying(true)
     } catch (playError) {
@@ -84,15 +35,13 @@ export default function MusicPlayer() {
         ref={audioRef}
         src="/audio/let-him-cook.mp3"
         loop
-        autoPlay
         playsInline
-        preload="auto"
+        preload="metadata"
         onPause={() => setIsPlaying(false)}
         onPlay={() => setIsPlaying(true)}
       />
 
       <button
-        ref={buttonRef}
         type="button"
         onClick={toggleMusic}
         aria-pressed={isPlaying}

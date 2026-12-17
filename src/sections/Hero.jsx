@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
+import { GITHUB_FALLBACK } from '../data/portfolio.js'
 
-export default function Hero({ followers }) {
+export default function Hero({ followers = GITHUB_FALLBACK.followers }) {
   const heroRef = useRef(null)
   const torchRef = useRef(null)
   const spotlightRef = useRef(null)

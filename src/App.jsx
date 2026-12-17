@@ -11,7 +11,7 @@ import Subject from './sections/Subject.jsx'
 import Toolkit from './sections/Toolkit.jsx'
 
 export default function App() {
-  const { user, repos } = useGithub()
+  const { user, repos, error: githubError, retry: retryGithub } = useGithub()
   const [isLoading, setIsLoading] = useState(true)
 
   useEffect(() => {
@@ -51,9 +51,24 @@ export default function App() {
       )}
       <main className="site-shell min-h-screen overflow-x-hidden bg-ink text-white">
         <Nav />
+        {githubError && (
+          <div
+            role="alert"
+            className="fixed inset-x-3 top-24 z-40 mx-auto flex max-w-xl items-center justify-between gap-4 rounded-2xl border border-crimson/40 bg-ink/95 px-4 py-3 text-sm shadow-2xl backdrop-blur-md sm:inset-x-6"
+          >
+            <span className="text-white/80">{githubError} Showing saved profile totals.</span>
+            <button
+              type="button"
+              onClick={retryGithub}
+              className="shrink-0 border-b border-gold font-mono text-xs font-bold uppercase tracking-widest text-gold"
+            >
+              Try again
+            </button>
+          </div>
+        )}
         <MusicPlayer />
-        <Hero followers={user?.followers ?? 9} />
-        <Subject repoCount={user?.public_repos ?? 15} />
+        <Hero followers={user?.followers} />
+        <Subject repoCount={user?.public_repos} />
         <CaseFiles repos={repos} />
         <Toolkit />
         <Record repos={repos} user={user} />

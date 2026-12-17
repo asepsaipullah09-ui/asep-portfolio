@@ -1,7 +1,7 @@
 import Chapter from '../components/Chapter.jsx'
-import { USER } from '../data/portfolio.js'
+import { GITHUB_FALLBACK, USER } from '../data/portfolio.js'
 
-export default function Subject({ repoCount }) {
+export default function Subject({ repoCount = GITHUB_FALLBACK.public_repos }) {
   const rows = [
     ['Studying', 'Informatics'],
     ['Focus', 'Web Development'],

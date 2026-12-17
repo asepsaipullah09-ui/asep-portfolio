@@ -1,5 +1,5 @@
 import Chapter from '../components/Chapter.jsx'
-import { GITHUB, PROJECTS } from '../data/portfolio.js'
+import { GITHUB, GITHUB_FALLBACK, PROJECTS } from '../data/portfolio.js'
 
 export default function Record({ repos, user }) {
   const list = repos.filter((repo) => !repo.fork).slice(0, 5)
@@ -25,7 +25,10 @@ export default function Record({ repos, user }) {
             ))}
           </ol>
           <dl className="grid grid-cols-2 self-start border-b-2 border-black">
-            {[[user?.followers ?? 9, 'Followers'], [user?.public_repos ?? 15, 'Repositories']].map(([value, label], index) => (
+            {[
+              [user?.followers ?? GITHUB_FALLBACK.followers, 'Followers'],
+              [user?.public_repos ?? GITHUB_FALLBACK.public_repos, 'Repositories'],
+            ].map(([value, label], index) => (
               <div key={label} className={`py-6 ${index ? 'border-l-2 border-black pl-6' : ''}`}>
                 <dt className="font-display text-7xl leading-none">{value}</dt>
                 <dd className="mt-2 font-mono text-[11px] font-bold uppercase tracking-[.25em]">{label}</dd>

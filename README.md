@@ -1,14 +1,14 @@
 # Asep Saepullah — Personal Portfolio
 
-A personal portfolio website showcasing my journey,
-projects, and interests in technology.
+Personal portfolio built with React and Vite, showcasing my projects,
+toolkit, GitHub activity, and contact channels.
 
-**Live Website:** https://asep-portfolio-fawn.vercel.app/
+**Live website:** https://asep-portfolio-fawn.vercel.app/
 
 ## About
 
-I'm an Informatics student interested in building
-digital experiences and exploring modern technology.
+I'm an Informatics student interested in building useful digital
+experiences and learning modern technology through hands-on projects.
 
 My current learning interests include:
 
@@ -18,43 +18,36 @@ My current learning interests include:
 
 ## Featured Projects
 
-### 1. Smart Soil Monitoring System
+### 1. POS Warung Bizpoint
 
-An IoT-based soil monitoring prototype using ESP32.
+Role-based cashier and foodcourt management application.
 
-Technologies:
-- ESP32
-- Wokwi
-- ThingSpeak
-- Soil sensors
+- Live: https://pos-warung-bizpoint.vercel.app/
+- Repository: https://github.com/asepsaipullah09-ui/warungpos
 
-### 2. Finance Tracker
+### 2. Warung Digital
 
-A personal finance web application project focused
-on financial activity management.
+Warung management dashboard with inventory, finance, and reporting features.
 
-Technologies:
-- Next.js
-- Tailwind CSS
-- Firebase (planned)
+- Live: https://warung-digital-lilac.vercel.app/
+- Repository: https://github.com/asepsaipullah09-ui/warung-digital
 
-### 3. Machine Learning Journey
+### 3. SoilNex
 
-A repository documenting my learning progress
-in Python and Machine Learning.
+ESP32-based soil monitoring dashboard with pH, moisture, temperature,
+and fertilizer recommendation features.
 
-Technologies:
-- Python
-- Jupyter Notebook
-- GitHub
+- Live: https://asep-portfolio-tmo9.vercel.app/
+- Repository: https://github.com/asepsaipullah09-ui/dashboard-iot
 
 ## Tech Stack
 
-- React
+- React 19
 - Vite
-- Tailwind CSS
+- Tailwind CSS 4
 - JavaScript
-- Git & GitHub
+- Git & GitHub API
+- Vitest & Testing Library
 
 ## Getting Started
 
@@ -88,12 +81,22 @@ Build for production:
 npm run build
 ```
 
+Run lint:
+
+```bash
+npm run lint
+```
+
+Run tests:
+
+```bash
+npm test
+```
+
 ## Deployment
 
-This portfolio is deployed using Vercel.
-
-Every update pushed to the main branch
-can trigger a new production deployment.
+This portfolio is deployed with Vercel. Every update pushed to the main
+branch can trigger a new production deployment.
 
 ## Contact
 

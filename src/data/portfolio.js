@@ -2,6 +2,10 @@ export const USER = 'asepsaipullah09-ui'
 export const GITHUB = `https://github.com/${USER}`
 export const LINKEDIN = 'https://www.linkedin.com/in/asep-saipullah-9a0382388/'
 export const EMAIL = 'asep.saipullah09@gmail.com'
+export const GITHUB_FALLBACK = {
+  followers: 9,
+  public_repos: 16,
+}
 
 export const NAV = [
   ['Ch. Subject', '#subject'],
@@ -12,7 +16,7 @@ export const NAV = [
 
 export const PROJECTS = [
   {
-    repo: 'pos-warung-bizpoint',
+    repo: 'warungpos',
     title: 'POS Warung Bizpoint',
     desc: 'A web-based cashier and foodcourt management application featuring separate access roles for cashiers, kitchen staff, and owners.',
     img: '/images/projects/pos-warung-bizpoint.webp',
@@ -25,7 +29,7 @@ export const PROJECTS = [
     title: 'Warung Digital',
     desc: 'A web-based warung management system featuring financial dashboards, inventory monitoring, stock management, and daily business reporting.',
     img: '/images/projects/warung-digital.webp',
-    live: 'https://warung-digital-llac.vercel.app/',
+    live: 'https://warung-digital-lilac.vercel.app/',
     stack: ['Next.js', 'React', 'Supabase', 'Tailwind CSS', 'TypeScript'],
     contribution: 'Personal project',
   },
@@ -34,6 +38,7 @@ export const PROJECTS = [
     title: 'SoilNex',
     desc: 'An ESP32-based soil monitoring system that observes soil pH, moisture, and temperature, with pump control and fertilizer recommendations.',
     img: '/images/projects/soilnex-dashboard.webp',
+    live: 'https://asep-portfolio-tmo9.vercel.app/',
     stack: ['ESP32', 'Wokwi', 'ThingSpeak', 'IoT', 'JavaScript'],
     contribution: 'Personal project',
   },
